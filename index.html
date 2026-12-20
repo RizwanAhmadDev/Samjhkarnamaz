@@ -3,85 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samajh Kar Namaz — Namaz Lafz-ba-Lafz + Quran ke Aam Alfaz</title>
-<meta name="description" content="Namaz ki duaaon ka lafz-ba-lafz tarjama (Urdu + English) aur Quran ke 100 sab se zyada aane wale alfaz, asaan tareeqay se seekhein.">
+<title>Samajh Kar Namaz — سمجھ کر نماز | Namaz Lafz-ba-Lafz + Quran ke Alfaz</title>
+<meta name="description" content="Namaz ki duaaon ka lafz-ba-lafz tarjama (Urdu, Roman Urdu aur English) aur Quran ke 100 sab se zyada aane wale alfaz — asaan, step-by-step tareeqay se seekhein.">
+<meta name="theme-color" content="#14532d">
+<meta property="og:title" content="Samajh Kar Namaz — سمجھ کر نماز">
+<meta property="og:description" content="Namaz sirf parhi na jaye, samjhi bhi jaye. Lafz-ba-lafz tarjama + Quran ke 100 aam alfaz.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<header>
-  <button id="themeBtn" type="button">🌙 Dark</button>
-  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-  <h1>Samajh Kar Namaz</h1>
-  <p>Namaz ki duaaon ka lafz-ba-lafz tarjama, aur Quran ke 100 sab se zyada aane wale alfaz — taake namaz sirf parhi na jaye, samjhi bhi jaye.</p>
-</header>
-<nav>
-  <button data-tab="namaz" class="on" type="button">Namaz Lafz-ba-Lafz</button>
-  <button data-tab="alfaz" type="button">Quran ke 100 Alfaz</button>
-  <button data-tab="quiz" type="button">Quiz</button>
-</nav>
-<main>
+<a class="skip" href="#main">Seedha content par jayein / Skip to content</a>
 
-<div class="daily">
-  <div class="label">AAJ KA LAFZ — ROZ KI REEL</div>
-  <div class="a" id="dailyArabic">—</div>
+<header>
+  <div class="toolbar">
+    <div class="langSwitch" role="group" aria-label="Language / Zuban">
+      <button id="langUrdu" type="button" aria-pressed="true">English + اردو</button>
+      <button id="langRoman" type="button" aria-pressed="false">English + Roman Urdu</button>
+    </div>
+    <div class="toolbarRight">
+      <button id="fontBtn" type="button" aria-label="Arabic font bara/chhota karein">A+</button>
+      <button id="themeBtn" type="button" aria-pressed="false">🌙 Dark</button>
+    </div>
+  </div>
+  <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>Samajh Kar Namaz <span class="urduTitle" lang="ur" dir="rtl">سمجھ کر نماز</span></h1>
+  <p id="tagline"></p>
+</header>
+
+<nav role="tablist" aria-label="Sections">
+  <button data-tab="namaz" class="on" type="button" role="tab" aria-selected="true">🕌 <span data-i18n="tabNamaz"></span></button>
+  <button data-tab="alfaz" type="button" role="tab" aria-selected="false">📖 <span data-i18n="tabAlfaz"></span></button>
+  <button data-tab="quiz" type="button" role="tab" aria-selected="false">🎯 <span data-i18n="tabQuiz"></span></button>
+</nav>
+
+<main id="main">
+
+<div class="daily" aria-label="Aaj ka lafz">
+  <div class="label" data-i18n="dailyLabel"></div>
+  <div class="a" id="dailyArabic" lang="ar" dir="rtl">—</div>
   <div class="m" id="dailyMeaning">—</div>
   <div id="dailyFreq"></div>
+  <button class="btn light" id="continueBtn" type="button">▶ <span data-i18n="continueBtn"></span></button>
 </div>
 
-<!-- TAB: NAMAZ -->
-<section class="tabPage on" id="tab-namaz">
-  <h2>Namaz Lafz-ba-Lafz</h2>
-  <p class="sub">Har dua: pehle poori Arabic, phir har lafz ka maani, phir poora tarjama. Har dua ke saath us ka source (reference) diya hai.</p>
+<section class="tabPage on" id="tab-namaz" role="tabpanel">
+  <h2 data-i18n="namazH"></h2>
+  <p class="sub" data-i18n="namazSub"></p>
   <div class="controls">
-    <button class="btn" id="stepBtn" type="button">Step-by-step mode: OFF</button>
-    <button class="btn" id="hideBtn" type="button">Maani chhupayein (khud test): OFF</button>
+    <button class="btn" id="stepBtn" type="button" aria-pressed="false"></button>
+    <button class="btn" id="hideBtn" type="button" aria-pressed="false"></button>
   </div>
   <div id="namazList"></div>
 </section>
 
-<!-- TAB: ALFAZ -->
-<section class="tabPage" id="tab-alfaz">
-  <h2>Quran ke 100 Sab Se Zyada Aane Wale Alfaz</h2>
-  <p class="sub">Ye 100 alfaz Quran ke kul 77,429 alfaz mein se 42,900 hain — yani <b>55.4%</b>. Counts Quranic Arabic Corpus se hain.</p>
+<section class="tabPage" id="tab-alfaz" role="tabpanel">
+  <h2 data-i18n="alfazH"></h2>
+  <p class="sub" data-i18n="alfazSub"></p>
   <div class="stats">
-    <div class="stat"><b>25 alfaz</b>36.5% Quran</div>
-    <div class="stat"><b>50 alfaz</b>45.9% Quran</div>
-    <div class="stat"><b>100 alfaz</b>55.4% Quran</div>
+    <div class="stat"><b>25</b><span data-i18n="stat25"></span></div>
+    <div class="stat"><b>50</b><span data-i18n="stat50"></span></div>
+    <div class="stat"><b>100</b><span data-i18n="stat100"></span></div>
   </div>
-  <p><b id="learnedCount">0 / 100 alfaz seekh liye</b></p>
-  <div class="progressWrap"><div class="progressBar" id="learnedBar"></div></div>
-  <p class="sub" id="coverText"></p>
+  <div class="progressCard">
+    <p><b id="learnedCount">0 / 100</b></p>
+    <div class="progressWrap" role="progressbar" aria-label="Seekhe hue alfaz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learnedWrap"><div class="progressBar" id="learnedBar"></div></div>
+    <p class="sub" id="coverText"></p>
+  </div>
   <div class="controls">
-    <input id="search" type="search" placeholder="Lafz ya maani search karein… (maslan: rabb, rehmat, day)">
-    <select id="filter">
-      <option value="all">Saare alfaz</option>
-      <option value="remaining">Baaki (nahi seekhe)</option>
-      <option value="learned">Seekhe hue</option>
+    <input id="search" type="search" placeholder="Search: rabb, rehmat, رحمت, day…" aria-label="Lafz search karein">
+    <select id="filter" aria-label="Filter">
+      <option value="all">Saare alfaz / All</option>
+      <option value="remaining">Baaki / Remaining</option>
+      <option value="learned">Seekhe hue / Learned</option>
     </select>
-    <button class="btn" id="flipBtn" type="button">Flashcard mode: OFF</button>
+    <button class="btn" id="flipBtn" type="button" aria-pressed="false"></button>
   </div>
-  <p class="sub" id="flipHint" style="display:none">Flashcard mode mein card par click karein to maani khulega. Pehle khud soch kar jawab dein, phir click karein.</p>
+  <p class="sub" id="flipHint" hidden></p>
   <div class="grid" id="wordGrid"></div>
 </section>
 
-<!-- TAB: QUIZ -->
-<section class="tabPage" id="tab-quiz">
-  <h2>Alfaz Quiz</h2>
-  <p class="sub">10 sawal, har sawal mein ek Arabic lafz aur 4 maani. Sahi maani chunein.</p>
-  <div id="quizBox">
-    <div class="quizCard">
-      <p style="margin-bottom:1rem">Tayyar hain?</p>
-      <button class="btn primary" id="startQuizBtn" type="button">Quiz shuru karein</button>
-    </div>
-  </div>
+<section class="tabPage" id="tab-quiz" role="tabpanel">
+  <h2 data-i18n="quizH"></h2>
+  <p class="sub" data-i18n="quizSub"></p>
+  <div id="quizBox"></div>
 </section>
 
 </main>
 <footer>
-  <p><b>Sources:</b> Alfaz ki tadaad (frequency) <a href="https://corpus.quran.com">Quranic Arabic Corpus</a> se. Namaz ki duaaon ke references har dua ke saath diye gaye hain.</p>
-  <p style="margin-top:.6rem">Ye ek volunteer (sadaqah jariyah) koshish hai. Koi ghalti nazar aaye to zaroor batayein — islaah kar di jayegi, In Sha Allah.</p>
+  <p><b>Sources:</b> Alfaz ki tadaad (frequency) <a href="https://corpus.quran.com" rel="noopener">Quranic Arabic Corpus</a> se. Namaz ki duaaon ke references har dua ke saath diye gaye hain.</p>
+  <p>Ye ek volunteer (sadaqah jariyah) koshish hai. Koi ghalti nazar aaye to zaroor batayein — islaah kar di jayegi, In Sha Allah.</p>
 </footer>
 <script src="js/data.js"></script>
+<script src="js/urdu.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

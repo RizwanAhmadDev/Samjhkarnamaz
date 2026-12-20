@@ -1,77 +1,175 @@
-// Samajh Kar Namaz — app logic (vanilla JS, no build step, Vercel-ready)
+// Samajh Kar Namaz v3 — app logic (vanilla JS, no build step, Vercel-ready)
+// Language modes: "urdu" = English + Urdu script, "roman" = English + Roman Urdu
 const $=s=>document.querySelector(s);
 const store={
   get(k,d){try{const v=localStorage.getItem('skn_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('skn_'+k,JSON.stringify(v))}catch(e){}}
 };
+let lang=store.get('lang','urdu'); // default: English + اردو
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- Theme ---------- */
+/* ---------- UI text (dono zubano mein) ---------- */
+const T={
+  tagline:{urdu:"نماز کی دعاؤں کا لفظ بہ لفظ ترجمہ اور قرآن کے 100 سب سے زیادہ آنے والے الفاظ — تاکہ نماز صرف پڑھی نہ جائے، سمجھی بھی جائے۔ · Word-by-word meaning of the prayer, with English.",
+           roman:"Namaz ki duaaon ka lafz-ba-lafz tarjama, aur Quran ke 100 sab se zyada aane wale alfaz — taake namaz sirf parhi na jaye, samjhi bhi jaye."},
+  tabNamaz:{urdu:"نماز لفظ بہ لفظ",roman:"Namaz Lafz-ba-Lafz"},
+  tabAlfaz:{urdu:"قرآن کے 100 الفاظ",roman:"Quran ke 100 Alfaz"},
+  tabQuiz:{urdu:"کوئز",roman:"Quiz"},
+  dailyLabel:{urdu:"آج کا لفظ — روز کی ریل",roman:"AAJ KA LAFZ — ROZ KI REEL"},
+  continueBtn:{urdu:"سیکھنا جاری رکھیں",roman:"Seekhna jaari rakhein"},
+  namazH:{urdu:"نماز لفظ بہ لفظ · Prayer, word by word",roman:"Namaz Lafz-ba-Lafz"},
+  namazSub:{urdu:"ہر دعا: پہلے پوری عربی، پھر ہر لفظ کا معنی، پھر پورا ترجمہ۔ ہر دعا کے ساتھ اس کا حوالہ دیا ہے۔ کسی لفظ پر ٹیپ کریں تو وہ نمایاں ہو جائے گا۔",
+            roman:"Har dua: pehle poori Arabic, phir har lafz ka maani, phir poora tarjama. Har dua ke saath us ka source (reference) diya hai. Kisi lafz par tap karein to woh numayan ho jayega."},
+  alfazH:{urdu:"قرآن کے 100 سب سے زیادہ آنے والے الفاظ",roman:"Quran ke 100 Sab Se Zyada Aane Wale Alfaz"},
+  alfazSub:{urdu:"یہ 100 الفاظ قرآن کے کل 77,429 الفاظ میں سے 42,900 ہیں — یعنی 55.4 فیصد۔ گنتی Quranic Arabic Corpus سے ہے۔",
+            roman:"Ye 100 alfaz Quran ke kul 77,429 alfaz mein se 42,900 hain — yani 55.4%. Counts Quranic Arabic Corpus se hain."},
+  stat25:{urdu:"الفاظ = قرآن کا 36.5%",roman:"alfaz = 36.5% Quran"},
+  stat50:{urdu:"الفاظ = قرآن کا 45.9%",roman:"alfaz = 45.9% Quran"},
+  stat100:{urdu:"الفاظ = قرآن کا 55.4%",roman:"alfaz = 55.4% Quran"},
+  quizH:{urdu:"الفاظ کوئز · Words Quiz",roman:"Alfaz Quiz"},
+  quizSub:{urdu:"10 سوال، ہر سوال میں ایک عربی لفظ اور 4 معنی۔ صحیح معنی چنیں۔",
+           roman:"10 sawal, har sawal mein ek Arabic lafz aur 4 maani. Sahi maani chunein."},
+  step:{urdu:"قدم بہ قدم",roman:"Step-by-step"},
+  hide:{urdu:"معنی چھپائیں (خود ٹیسٹ)",roman:"Maani chhupayein (khud test)"},
+  flip:{urdu:"فلیش کارڈ",roman:"Flashcard"},
+  flipHint:{urdu:"فلیش کارڈ: پہلے خود سوچ کر جواب دیں، پھر کارڈ پر ٹیپ کر کے معنی دیکھیں۔",
+            roman:"Flashcard mode: pehle khud soch kar jawab dein, phir card par tap karke maani dekhein."},
+  fullT:{urdu:"پورا ترجمہ:",roman:"Poora tarjama:"},
+  source:{urdu:"حوالہ",roman:"Source"},
+  prev:{urdu:"← پچھلا",roman:"← Pichla"},
+  next:{urdu:"اگلا →",roman:"Agla →"},
+  stepOf:{urdu:(a,b)=>`قدم ${a} / ${b}`,roman:(a,b)=>`Qadam ${a} / ${b}`},
+  learnedOf:{urdu:n=>`${n} / 100 الفاظ سیکھ لیے`,roman:n=>`${n} / 100 alfaz seekh liye`},
+  markLearned:{urdu:"سیکھ لیا نشان لگائیں",roman:"Seekh liya mark karein"},
+  learned:{urdu:"✓ سیکھ لیا",roman:"✓ Seekh liya"},
+  freq:{urdu:n=>`قرآن میں ${n.toLocaleString()} مرتبہ`,roman:n=>`Quran mein ${n.toLocaleString()} martaba`},
+  rank:{urdu:n=>`درجہ #${n}`,roman:n=>`Rank #${n}`},
+  noWord:{urdu:"کوئی لفظ نہیں ملا۔",roman:"Koi lafz nahi mila."},
+  quizReady:{urdu:"تیار ہیں؟",roman:"Tayyar hain?"},
+  quizStart:{urdu:"کوئز شروع کریں / Start",roman:"Quiz shuru karein / Start"},
+  quizDone:{urdu:"کوئز مکمل!",roman:"Quiz mukammal!"},
+  quizAgain:{urdu:"دوبارہ کوئز",roman:"Dobara quiz"},
+  nextQ:{urdu:"اگلا سوال →",roman:"Agla sawal →"},
+  seeResult:{urdu:"نتیجہ دیکھیں",roman:"Result dekhein"},
+  question:{urdu:(a,b,s)=>`سوال ${a} / ${b} · اسکور: ${s}`,roman:(a,b,s)=>`Sawal ${a} / ${b} · Score: ${s}`},
+  meaningOf:{urdu:"اس کا معنی کیا ہے؟",roman:"is ka maani kya hai?"},
+  cover25:{urdu:c=>`اس کا مطلب: قرآن کا تقریباً ${c} حصہ اب پہچانا ہوا لگے گا، ان شاء اللہ۔`,roman:c=>`Is ka matlab: Quran ka taqreeban ${c} hissa ab pehchana hua lagega, In Sha Allah.`},
+  coverStart:{urdu:"پہلے 25 الفاظ سیکھ لیں — قرآن کا 36.5% حصہ پہچانا ہوا لگنے لگے گا۔",roman:"Pehle 25 alfaz seekh lein — Quran ka 36.5% hissa pehchana hua lagne lagega."},
+  allDone:{urdu:"ماشاء اللہ! سارے 100 الفاظ مکمل — اب کوئز میں خود کو آزمائیں۔",roman:"MashaAllah! Saare 100 alfaz mukammal — ab quiz mein khud ko aazmayein."}
+};
+const t=k=>T[k][lang];
+
+/* ---------- Meaning helpers ---------- */
+function wordMeaning(w){ // WORDS item -> selected-language meaning
+  return lang==='urdu'?WORDS_URDU[w[0]-1]:w[3];
+}
+function meaningHTML(text){ // Urdu script ko sahi font/direction ke saath
+  return lang==='urdu'?`<span class="urdu" lang="ur" dir="rtl">${esc(text)}</span>`:esc(text);
+}
+
+/* ---------- Theme + font size ---------- */
 if(store.get('dark',false))document.body.classList.add('dark');
+function syncThemeBtn(){
+  const dark=document.body.classList.contains('dark');
+  $('#themeBtn').textContent=dark?'☀️ Light':'🌙 Dark';
+  $('#themeBtn').setAttribute('aria-pressed',dark);
+}
 $('#themeBtn').onclick=()=>{
   document.body.classList.toggle('dark');
-  store.set('dark',document.body.classList.contains('dark'));
+  store.set('dark',document.body.classList.contains('dark'));syncThemeBtn();
 };
+let fontScale=store.get('fontScale',1);
+function applyFont(){document.documentElement.style.setProperty('--arabicScale',fontScale);
+  $('#fontBtn').textContent=fontScale>1?'A−':'A+';}
+$('#fontBtn').onclick=()=>{fontScale=fontScale>1?1:1.25;store.set('fontScale',fontScale);applyFont();};
 
 /* ---------- Tabs ---------- */
+function showTab(name){
+  document.querySelectorAll('nav button[data-tab]').forEach(b=>{
+    const on=b.dataset.tab===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+  });
+  document.querySelectorAll('.tabPage').forEach(p=>p.classList.toggle('on',p.id==='tab-'+name));
+}
 document.querySelectorAll('nav button[data-tab]').forEach(btn=>{
-  btn.onclick=()=>{
-    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
-    document.querySelectorAll('.tabPage').forEach(p=>p.classList.remove('on'));
-    btn.classList.add('on');
-    $('#tab-'+btn.dataset.tab).classList.add('on');
-    window.scrollTo({top:0,behavior:'smooth'});
-  };
+  btn.onclick=()=>{showTab(btn.dataset.tab);window.scrollTo({top:0,behavior:'smooth'});};
 });
 
-/* ---------- Daily word ---------- */
-(function(){
+/* ---------- Daily word + continue ---------- */
+let learned=new Set(store.get('learned',[]));
+function dailyWord(){
   const now=new Date(),start=new Date(now.getFullYear(),0,0);
-  const day=Math.floor((now-start)/86400000);
-  const w=WORDS[day%WORDS.length];
+  return WORDS[Math.floor((now-start)/86400000)%WORDS.length];
+}
+function renderDaily(){
+  const w=dailyWord();
   $('#dailyArabic').textContent=w[1];
-  $('#dailyMeaning').textContent=`${w[2]} — ${w[3]} (${w[4]})`;
-  $('#dailyFreq').textContent=`Quran mein ${w[5].toLocaleString()} martaba · Rank #${w[0]}`;
-})();
+  $('#dailyMeaning').innerHTML=`${esc(w[2])} — ${meaningHTML(wordMeaning(w))} <span lang="en">(${esc(w[4])})</span>`;
+  $('#dailyFreq').textContent=`${t('freq')(w[5])} · ${t('rank')(w[0])}`;
+}
+$('#continueBtn').onclick=()=>{
+  const next=WORDS.find(w=>!learned.has(w[0]));
+  showTab('alfaz');
+  if(next){$('#search').value='';$('#filter').value='remaining';renderWords();
+    const card=document.querySelector(`.wcard[data-rank="${next[0]}"]`);
+    if(card)card.scrollIntoView({behavior:'smooth',block:'center'});}
+};
 
 /* ---------- Namaz ---------- */
 let stepMode=false,stepIdx=0;
-function duaHTML(d){
-  return `<section class="dua"><h3>${d.title}</h3><div class="ref">Source: ${d.ref}</div>
-  <div class="arabic">${d.arabic}</div><div class="translit">${d.translit}</div>
-  <div class="words">${d.words.map(w=>`<div class="word"><div class="a">${w[0]}</div><div class="r">${w[1]}</div><div class="u">${w[2]}</div><div class="e">${w[3]}</div></div>`).join('')}</div>
-  <div class="full"><b>Poora tarjama:</b> ${d.fullU}<br><b>Full translation:</b> ${d.fullE}</div></section>`;
+function duaHTML(d,i){
+  const u=NAMAZ_URDU[i];
+  const title=lang==='urdu'?`<span class="urdu" lang="ur" dir="rtl">${esc(u.title)}</span>`:esc(d.title);
+  const full=lang==='urdu'?u.full:d.fullU;
+  return `<section class="dua"><h3>${title}</h3><div class="ref">${t('source')}: ${esc(d.ref)}</div>
+  <div class="arabic" lang="ar" dir="rtl">${esc(d.arabic)}</div><div class="translit">${esc(d.translit)}</div>
+  <div class="words">${d.words.map((w,j)=>`<div class="word" tabindex="0" role="button" aria-label="${esc(w[1])}">
+    <div class="a" lang="ar">${esc(w[0])}</div><div class="r">${esc(w[1])}</div>
+    <div class="u ${lang==='urdu'?'urdu':''}" ${lang==='urdu'?'lang="ur" dir="rtl"':''}>${esc(lang==='urdu'?u.words[j]:w[2])}</div>
+    <div class="e" lang="en">${esc(w[3])}</div></div>`).join('')}</div>
+  <div class="full"><b>${t('fullT')}</b> ${meaningHTML(full)}<br><b>Full translation:</b> <span lang="en">${esc(d.fullE)}</span></div></section>`;
 }
 function renderNamaz(){
   if(stepMode){
     $('#namazList').innerHTML=
       `<div class="progressWrap"><div class="progressBar" style="width:${(stepIdx+1)/NAMAZ.length*100}%"></div></div>
-       <p class="sub">Qadam ${stepIdx+1} / ${NAMAZ.length}</p>`+duaHTML(NAMAZ[stepIdx])+
+       <p class="stepDots">${t('stepOf')(stepIdx+1,NAMAZ.length)}</p>`+duaHTML(NAMAZ[stepIdx],stepIdx)+
       `<div class="stepNav">
-         <button class="btn" id="prevStep" ${stepIdx===0?'disabled':''}>← Pichla</button>
-         <button class="btn primary" id="nextStep" ${stepIdx===NAMAZ.length-1?'disabled':''}>Agla →</button>
+         <button class="btn" id="prevStep" ${stepIdx===0?'disabled':''}>${t('prev')}</button>
+         <button class="btn primary" id="nextStep" ${stepIdx===NAMAZ.length-1?'disabled':''}>${t('next')}</button>
        </div>`;
     const p=$('#prevStep'),n=$('#nextStep');
-    if(p)p.onclick=()=>{stepIdx--;renderNamaz()};
-    if(n)n.onclick=()=>{stepIdx++;renderNamaz()};
+    if(p)p.onclick=()=>{stepIdx--;renderNamaz();};
+    if(n)n.onclick=()=>{stepIdx++;renderNamaz();};
   }else{
     $('#namazList').innerHTML=NAMAZ.map(duaHTML).join('');
   }
+  document.querySelectorAll('.word').forEach(chip=>{
+    const toggle=()=>{
+      if(document.body.classList.contains('hideMeanings'))chip.classList.toggle('revealed');
+      document.querySelectorAll('.word.active').forEach(c=>{if(c!==chip)c.classList.remove('active');});
+      chip.classList.toggle('active');
+    };
+    chip.onclick=toggle;
+    chip.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
+  });
 }
-$('#stepBtn').onclick=function(){stepMode=!stepMode;this.classList.toggle('on',stepMode);
-  this.textContent='Step-by-step mode: '+(stepMode?'ON':'OFF');renderNamaz();};
-$('#hideBtn').onclick=function(){document.body.classList.toggle('hideMeanings');
-  const on=document.body.classList.contains('hideMeanings');
-  this.classList.toggle('on',on);this.textContent='Maani chhupayein (khud test): '+(on?'ON':'OFF');};
+function syncToggle(btn,key,on){btn.textContent=`${t(key)}: ${on?'ON':'OFF'}`;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);}
+$('#stepBtn').onclick=function(){stepMode=!stepMode;syncToggle(this,'step',stepMode);renderNamaz();};
+$('#hideBtn').onclick=function(){
+  document.body.classList.toggle('hideMeanings');
+  syncToggle(this,'hide',document.body.classList.contains('hideMeanings'));
+};
 
 /* ---------- Quran words ---------- */
-let flip=false,learned=new Set(store.get('learned',[]));
+let flip=false;
 function saveLearned(){store.set('learned',[...learned]);updateProgress();}
 function updateProgress(){
   const n=learned.size;
-  $('#learnedCount').textContent=n+' / 100 alfaz seekh liye';
+  $('#learnedCount').textContent=t('learnedOf')(n);
   $('#learnedBar').style.width=n+'%';
-  const cover=n>=100?'55.4%':n>=50?'45.9%':n>=25?'36.5%':'—';
-  $('#coverText').textContent=n>=25?`Is ka matlab: Quran ka taqreeban ${cover} hissa ab pehchana hua lagega, In Sha Allah.`:'Pehle 25 alfaz seekh lein — Quran ka 36.5% hissa pehchana hua lagne lagega.';
+  $('#learnedWrap').setAttribute('aria-valuenow',n);
+  const cover=n>=100?'55.4%':n>=50?'45.9%':n>=25?'36.5%':null;
+  $('#coverText').textContent=n>=100?t('allDone'):cover?t('cover25')(cover):t('coverStart');
 }
 function renderWords(){
   const f=$('#search').value.trim().toLowerCase();
@@ -79,18 +177,21 @@ function renderWords(){
   const list=WORDS.filter(w=>{
     if(filter==='learned'&&!learned.has(w[0]))return false;
     if(filter==='remaining'&&learned.has(w[0]))return false;
-    return !f||w[1].includes(f)||w[2].toLowerCase().includes(f)||w[3].toLowerCase().includes(f)||w[4].toLowerCase().includes(f);
+    return !f||w[1].includes(f)||WORDS_URDU[w[0]-1].includes(f)||w[2].toLowerCase().includes(f)||w[3].toLowerCase().includes(f)||w[4].toLowerCase().includes(f);
   });
   $('#wordGrid').innerHTML=list.map(w=>`
   <div class="wcard ${learned.has(w[0])?'learned':''}" data-rank="${w[0]}">
-    <div class="rank">#${w[0]}</div><div class="a">${w[1]}</div><div class="r">${w[2]}</div>
-    <div class="meaning ${flip?'hidden':''}"><div class="u">${w[3]}</div><div class="e">${w[4]}</div></div>
-    <div class="freq">Quran mein ${w[5].toLocaleString()} martaba</div>
-    <button class="learnBtn" data-learn="${w[0]}">${learned.has(w[0])?'✓ Seekh liya':'Seekh liya mark karein'}</button>
-  </div>`).join('')||'<p>Koi lafz nahi mila.</p>';
+    <div class="rank">#${w[0]}</div><div class="a" lang="ar" dir="rtl">${esc(w[1])}</div><div class="r">${esc(w[2])}</div>
+    <div class="meaning ${flip?'hidden':''}">
+      <div class="u ${lang==='urdu'?'urdu':''}" ${lang==='urdu'?'lang="ur" dir="rtl"':''}>${esc(wordMeaning(w))}</div>
+      <div class="e" lang="en">${esc(w[4])}</div>
+    </div>
+    <div class="freq">${t('freq')(w[5])}</div>
+    <button class="learnBtn" data-learn="${w[0]}" aria-pressed="${learned.has(w[0])}">${learned.has(w[0])?t('learned'):t('markLearned')}</button>
+  </div>`).join('')||`<p>${t('noWord')}</p>`;
   document.querySelectorAll('.wcard').forEach(card=>{
     card.onclick=e=>{
-      if(e.target.dataset.learn)return;
+      if(e.target.closest('[data-learn]'))return;
       card.querySelector('.meaning').classList.toggle('hidden');
     };
   });
@@ -104,32 +205,40 @@ function renderWords(){
 }
 $('#search').addEventListener('input',renderWords);
 $('#filter').addEventListener('change',renderWords);
-$('#flipBtn').onclick=function(){flip=!flip;this.classList.toggle('on',flip);
-  this.textContent='Flashcard mode: '+(flip?'ON':'OFF');
-  $('#flipHint').style.display=flip?'block':'none';renderWords();};
+$('#flipBtn').onclick=function(){
+  flip=!flip;syncToggle(this,'flip',flip);
+  $('#flipHint').hidden=!flip;renderWords();
+};
 
 /* ---------- Quiz ---------- */
 let quiz=[],qIdx=0,score=0,answered=false;
 function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);}
-function startQuiz(){
-  quiz=shuffle(WORDS).slice(0,10);qIdx=0;score=0;showQuestion();
+function renderQuizHome(){
+  $('#quizBox').innerHTML=`<div class="quizCard"><p class="quizReady">${meaningHTML(t('quizReady'))}</p>
+    <button class="btn primary big" id="startQuizBtn" type="button">${esc(t('quizStart'))}</button></div>`;
+  $('#startQuizBtn').onclick=startQuiz;
 }
+function startQuiz(){quiz=shuffle(WORDS).slice(0,10);qIdx=0;score=0;showQuestion();}
 function showQuestion(){
   answered=false;
   if(qIdx>=quiz.length){
-    $('#quizBox').innerHTML=`<div class="quizCard"><h3>Quiz mukammal!</h3>
-      <p style="font-size:1.4rem;margin:.8rem 0">Score: <b>${score} / ${quiz.length}</b></p>
-      <p class="sub">${score>=8?'MashaAllah, bohat khoob!':score>=5?'Acha hai — flashcard mode mein thodi aur practice karein.':'Koi baat nahi — alfaz wale hisse mein seekh kar dobara try karein.'}</p>
-      <button class="btn primary" onclick="startQuiz()">Dobara quiz</button></div>`;
-    return;
+    const msg=score>=8?(lang==='urdu'?'ماشاء اللہ، بہت خوب!':'MashaAllah, bohat khoob!')
+      :score>=5?(lang==='urdu'?'اچھا ہے — فلیش کارڈ میں تھوڑی اور مشق کریں۔':'Acha hai — flashcard mode mein thodi aur practice karein.')
+      :(lang==='urdu'?'کوئی بات نہیں — الفاظ والے حصے میں سیکھ کر دوبارہ کوشش کریں۔':'Koi baat nahi — alfaz wale hisse mein seekh kar dobara try karein.');
+    $('#quizBox').innerHTML=`<div class="quizCard"><h3>${meaningHTML(t('quizDone'))}</h3>
+      <p style="font-size:1.5rem;margin:.8rem 0">Score: <b>${score} / ${quiz.length}</b></p>
+      <p class="sub">${meaningHTML(msg)}</p>
+      <button class="btn primary" id="againBtn">${esc(t('quizAgain'))}</button></div>`;
+    $('#againBtn').onclick=startQuiz;return;
   }
   const w=quiz[qIdx];
-  const wrong=shuffle(WORDS.filter(x=>x[0]!==w[0])).slice(0,3);
-  const opts=shuffle([w,...wrong]);
+  const opts=shuffle([w,...shuffle(WORDS.filter(x=>x[0]!==w[0])).slice(0,3)]);
   $('#quizBox').innerHTML=`<div class="quizCard">
-    <div class="sub">Sawal ${qIdx+1} / ${quiz.length} · Score: ${score}</div>
-    <div class="a">${w[1]}</div><div class="sub">${w[2]} — is ka maani kya hai?</div>
-    <div class="quizOpts">${opts.map(o=>`<button data-rank="${o[0]}">${o[3]}</button>`).join('')}</div>
+    <div class="sub">${t('question')(qIdx+1,quiz.length,score)}</div>
+    <div class="progressWrap"><div class="progressBar" style="width:${qIdx/quiz.length*100}%"></div></div>
+    <div class="a" lang="ar" dir="rtl">${esc(w[1])}</div>
+    <div class="sub">${esc(w[2])} — ${meaningHTML(t('meaningOf'))}</div>
+    <div class="quizOpts">${opts.map(o=>`<button data-rank="${o[0]}">${meaningHTML(wordMeaning(o))}<small lang="en">${esc(o[4])}</small></button>`).join('')}</div>
     <div id="quizNext" style="margin-top:1rem"></div></div>`;
   document.querySelectorAll('.quizOpts button').forEach(btn=>{
     btn.onclick=()=>{
@@ -137,12 +246,28 @@ function showQuestion(){
       const ok=+btn.dataset.rank===w[0];
       btn.classList.add(ok?'correct':'wrong');
       if(ok)score++;else document.querySelector(`.quizOpts button[data-rank="${w[0]}"]`).classList.add('correct');
-      $('#quizNext').innerHTML=`<button class="btn primary" id="nextQ">${qIdx===quiz.length-1?'Result dekhein':'Agla sawal →'}</button>`;
+      $('#quizNext').innerHTML=`<button class="btn primary" id="nextQ">${esc(qIdx===quiz.length-1?t('seeResult'):t('nextQ'))}</button>`;
       $('#nextQ').onclick=()=>{qIdx++;showQuestion();};
     };
   });
 }
-$('#startQuizBtn').onclick=startQuiz;
+
+/* ---------- Language switch ---------- */
+function applyLang(){
+  document.documentElement.lang=lang==='urdu'?'ur':'ur-Latn';
+  $('#langUrdu').setAttribute('aria-pressed',lang==='urdu');
+  $('#langRoman').setAttribute('aria-pressed',lang==='roman');
+  $('#tagline').innerHTML=meaningHTML(t('tagline'));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=meaningHTML(t(el.dataset.i18n));});
+  syncToggle($('#stepBtn'),'step',stepMode);
+  syncToggle($('#hideBtn'),'hide',document.body.classList.contains('hideMeanings'));
+  syncToggle($('#flipBtn'),'flip',flip);
+  $('#flipHint').innerHTML=meaningHTML(t('flipHint'));
+  renderDaily();renderNamaz();renderWords();updateProgress();
+  if(!quiz.length||qIdx>=quiz.length)renderQuizHome();
+}
+$('#langUrdu').onclick=()=>{lang='urdu';store.set('lang',lang);applyLang();};
+$('#langRoman').onclick=()=>{lang='roman';store.set('lang',lang);applyLang();};
 
 /* ---------- Init ---------- */
-renderNamaz();renderWords();updateProgress();
+syncThemeBtn();applyFont();applyLang();
