@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samajh Kar Namaz — سمجھ کر نماز | Namaz Lafz-ba-Lafz + Quran ke Alfaz</title>
-<meta name="description" content="Namaz ki duaaon ka lafz-ba-lafz tarjama (Urdu, Roman Urdu aur English) aur Quran ke 100 sab se zyada aane wale alfaz — asaan, step-by-step tareeqay se seekhein.">
+<title>Samajh Kar Namaz — سمجھ کر نماز | Namaz Lafz-ba-Lafz</title>
+<meta name="description" content="Namaz ki duaaon ka lafz-ba-lafz tarjama (Urdu, Roman Urdu aur English) — Takbeer se Salam tak, asaan step-by-step tareeqay se samjhein.">
 <meta name="theme-color" content="#14532d">
 <meta property="og:title" content="Samajh Kar Namaz — سمجھ کر نماز">
-<meta property="og:description" content="Namaz sirf parhi na jaye, samjhi bhi jaye. Lafz-ba-lafz tarjama + Quran ke 100 aam alfaz.">
+<meta property="og:description" content="Namaz sirf parhi na jaye, samjhi bhi jaye. Takbeer se Salam tak lafz-ba-lafz tarjama.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
 <a class="skip" href="#main">Seedha content par jayein / Skip to content</a>
 
 <header>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
   <div class="toolbar">
     <div class="langSwitch" role="group" aria-label="Language / Zuban">
       <button id="langUrdu" type="button" aria-pressed="true">English + اردو</button>
@@ -38,8 +39,6 @@
 
 <nav role="tablist" aria-label="Sections">
   <button data-tab="namaz" class="on" type="button" role="tab" aria-selected="true">🕌 <span data-i18n="tabNamaz"></span></button>
-  <button data-tab="alfaz" type="button" role="tab" aria-selected="false">📖 <span data-i18n="tabAlfaz"></span></button>
-  <button data-tab="quiz" type="button" role="tab" aria-selected="false">🎯 <span data-i18n="tabQuiz"></span></button>
 </nav>
 
 <main id="main">
@@ -74,48 +73,9 @@
   <div id="namazList"></div>
 </section>
 
-<section class="tabPage" id="tab-alfaz" role="tabpanel">
-  <h2 data-i18n="alfazH"></h2>
-  <p class="sub" data-i18n="alfazSub"></p>
-  <div class="stats">
-    <div class="stat"><b>25</b><span data-i18n="stat25"></span></div>
-    <div class="stat"><b>50</b><span data-i18n="stat50"></span></div>
-    <div class="stat"><b>100</b><span data-i18n="stat100"></span></div>
-  </div>
-  <div class="progressCard">
-    <p><b id="learnedCount">0 / 100</b></p>
-    <div class="progressWrap" role="progressbar" aria-label="Seekhe hue alfaz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learnedWrap"><div class="progressBar" id="learnedBar"></div></div>
-    <p class="sub" id="coverText"></p>
-  </div>
-  <div class="controls">
-    <input id="search" type="search" placeholder="Search: rabb, rehmat, رحمت, day…" aria-label="Lafz search karein">
-    <select id="filter" aria-label="Filter">
-      <option value="all">Saare alfaz / All</option>
-      <option value="remaining">Baaki / Remaining</option>
-      <option value="learned">Seekhe hue / Learned</option>
-    </select>
-    <select id="level" aria-label="Level">
-      <option value="all">Level: Saare / All</option>
-      <option value="1">Level 1 · Alfaz 1–25</option>
-      <option value="2">Level 2 · Alfaz 26–50</option>
-      <option value="3">Level 3 · Alfaz 51–75</option>
-      <option value="4">Level 4 · Alfaz 76–100</option>
-    </select>
-    <button class="btn" id="flipBtn" type="button" aria-pressed="false"></button>
-  </div>
-  <p class="sub" id="flipHint" hidden></p>
-  <div class="grid" id="wordGrid"></div>
-</section>
-
-<section class="tabPage" id="tab-quiz" role="tabpanel">
-  <h2 data-i18n="quizH"></h2>
-  <p class="sub" data-i18n="quizSub"></p>
-  <div id="quizBox"></div>
-</section>
-
 </main>
 <footer>
-  <p><b>Sources:</b> Alfaz ki tadaad (frequency) <a href="https://corpus.quran.com" rel="noopener">Quranic Arabic Corpus</a> se. Namaz ki duaaon ke references har dua ke saath diye gaye hain.</p>
+  <p><b>Sources:</b> Namaz ki duaaon ke references har dua ke saath diye gaye hain.</p>
   <p>Ye ek volunteer (sadaqah jariyah) koshish hai. Koi ghalti nazar aaye to zaroor batayein — islaah kar di jayegi, In Sha Allah.</p>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

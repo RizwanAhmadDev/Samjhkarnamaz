@@ -1,61 +1,37 @@
-# Samajh Kar Namaz — 30 Din ki Reels (Instagram)
+# Samajh Kar Namaz — 30 Din ki Reels (sirf Namaz)
 
-Channel ka naam: **Samajh Kar Namaz** (username koshish: @samajhkarnamaz, warna @samajh.kar.namaz / @samajhkarnamaz.official).
-Har reel 20–30 second, 1080×1920. Format ek hi rakhein taake pehchan bane: pehle 2 second hook sawal, phir lafz bara, maani Urdu + Roman + English, aakhir mein 'kal agla lafz — follow karein'.
-Accuracy: har reel ka content website ke data se hai (frequency Quranic Arabic Corpus, duaaon ke references saath). Scholar review se pehle koi naya tarjama/hadith reel mein na jaye.
+Channel: **Samajh Kar Namaz**. Quran alfaz wala section filhal nahi hai — woh baad mein add hoga. Abhi sirf namaz, Takbeer se Salam tak.
+Har reel 20–30 second, 1080×1920, animated text (Remotion), AI voiceover (Hindi awaz mein Urdu script — Rizwan ne approve kiya 2026-12-20), shaam 7–9 baje PKT upload.
+Format: hook sawal (2s) → dua Arabic bara (5s) → 3-4 alfaz ke maani ek ek karke animation se (10s) → poora tarjama (5s) → 'kal agla hissa, follow karein' (3s). Har reel mein source reference lazmi.
 
-## Day 1 — Taaruf (pehli reel)
+## Day 1 — Taaruf
+Hook: "Namaz parhte hain, lekin samajhte kitna hain?" Script aur video tayyar hai (reel-01).
 
-**Hook:** "Namaz parhte hain, lekin samajhte kitna hain?"
-**Script:** Roz 5 waqt namaz, lekin alfaz ke maani? Samajh Kar Namaz par roz ek lafz — namaz ki duaaon ka lafz-ba-lafz tarjama aur Quran ke sab se zyada aane wale alfaz. Sirf 25 alfaz seekh lein to Quran ka 36.5% samajh aane lagega. Kal pehla lafz. Follow karein aur saath seekhein.
-**Caption:** Namaz sirf parhi na jaye, samjhi bhi jaye. 🕌 Roz ek lafz, lafz-ba-lafz tarjama. Kal se shuru — pehla lafz Quran ka sab se zyada aane wala lafz hoga. #SamajhKarNamaz #Namaz #Quran #IslamicReminder #Urdu #MuslimPakistan
-**On-screen text:** Namaz parhte hain… samajhte kitna hain? / Roz 1 lafz / 25 alfaz = Quran ka 36.5% / Kal pehla lafz
+## Day 2–14 — Namaz ke 13 hisse (roz ek)
 
-## Day 2–26 — Quran ke pehle 25 alfaz (roz ek)
+| Din | Hissa | Source |
+|---|---|---|
+| 2 | ۱۔ تکبیرِ تحریمہ / 1. Takbeer-e-Tehreema | Sahih al-Bukhari 735 |
+| 3 | ۲۔ ثناء (ابتدائی دعا) / 2. Sana (ibtedai dua) | Sunan Abi Dawud 775 |
+| 4 | ۳۔ تعوذ / 3. Ta'awwuz | Quran 16:98 |
+| 5 | ۴۔ بسم اللہ / 4. Bismillah | Quran 1:1 |
+| 6 | ۵۔ سورۃ الفاتحہ / 5. Surah Al-Fatiha | Quran 1:2-7 |
+| 7 | ۶۔ رکوع کی تسبیح / 6. Ruku ki tasbeeh | Sahih Muslim 772 |
+| 8 | ۷۔ رکوع سے اٹھتے ہوئے / 7. Ruku se uthte hue | Sahih al-Bukhari 789 |
+| 9 | ۸۔ سجدے کی تسبیح / 8. Sajday ki tasbeeh | Sahih Muslim 772 |
+| 10 | ۹۔ دو سجدوں کے درمیان / 9. Do sajdon ke darmiyan | Sunan Abi Dawud 850 |
+| 11 | ۱۰۔ تشہد (التحیات) / 10. Tashahhud (Attahiyat) | Sahih al-Bukhari 831 |
+| 12 | ۱۱۔ درودِ ابراہیمی / 11. Durood-e-Ibrahimi | Sahih al-Bukhari 3370 |
+| 13 | ۱۲۔ سلام سے پہلے کی دعا / 12. Salam se pehle ki dua | Sahih al-Bukhari 834 |
+| 14 | ۱۳۔ سلام / 13. Salam | Sahih Muslim 582 |
 
-| Din | Lafz | Talafuz | Maani (Urdu) | Maani (Roman) | English | Quran mein | Hook |
-|---|---|---|---|---|---|---|---|
-| 2 | مِن | min | سے، میں سے | se, mein se | from, of | 3,226 martaba | "Ye lafz Quran mein 3,226 martaba aaya hai — maani pata hai?" |
-| 3 | اللَّه | Allah | اللہ | Allah | Allah | 2,699 martaba | "Ye lafz Quran mein 2,699 martaba aaya hai — maani pata hai?" |
-| 4 | مَا | ma | جو کچھ؛ نہیں | jo kuch; nahi | what, that which; not | 2,565 martaba | "Ye lafz Quran mein 2,565 martaba aaya hai — maani pata hai?" |
-| 5 | لَا | la | نہیں، نہ | nahi, na | no, not | 1,742 martaba | "Ye lafz Quran mein 1,742 martaba aaya hai — maani pata hai?" |
-| 6 | فِي | fi | میں | mein | in, inside | 1,701 martaba | "Ye lafz Quran mein 1,701 martaba aaya hai — maani pata hai?" |
-| 7 | إِنَّ | inna | بے شک | beshak | indeed, truly | 1,682 martaba | "Ye lafz Quran mein 1,682 martaba aaya hai — maani pata hai?" |
-| 8 | قَالَ | qala | اس نے کہا | us ne kaha | he said | 1,618 martaba | "Ye lafz Quran mein 1,618 martaba aaya hai — maani pata hai?" |
-| 9 | الَّذِي | alladhi | جو، وہ جو | jo, woh jo | who, which | 1,468 martaba | "Ye lafz Quran mein 1,468 martaba aaya hai — maani pata hai?" |
-| 10 | عَلَىٰ | 'ala | پر، اوپر | par, oopar | on, upon | 1,445 martaba | "Ye lafz Quran mein 1,445 martaba aaya hai — maani pata hai?" |
-| 11 | كَانَ | kana | تھا، ہوا | tha, hua | he was, it was | 1,358 martaba | "Ye lafz Quran mein 1,358 martaba aaya hai — maani pata hai?" |
-| 12 | ذَا | dha | یہ، وہ | yeh, woh (hazaa, zalika ki bunyaad) | this, that (stem) | 1,058 martaba | "Ye lafz Quran mein 1,058 martaba aaya hai — maani pata hai?" |
-| 13 | رَبّ | rabb | رب، پالنے والا | Rabb, paalne wala | Lord, Master | 975 martaba | "Ye lafz Quran mein 975 martaba aaya hai — maani pata hai?" |
-| 14 | مَن | man | کون، جو کوئی | kon, jo koi | who, whoever | 871 martaba | "Ye lafz Quran mein 871 martaba aaya hai — maani pata hai?" |
-| 15 | إِلَىٰ | ila | کی طرف، تک | ki taraf, tak | to, towards | 742 martaba | "Ye lafz Quran mein 742 martaba aaya hai — maani pata hai?" |
-| 16 | إِن | in | اگر | agar | if | 703 martaba | "Ye lafz Quran mein 703 martaba aaya hai — maani pata hai?" |
-| 17 | إِلَّا | illa | مگر، سوا | magar, siwa | except, unless | 659 martaba | "Ye lafz Quran mein 659 martaba aaya hai — maani pata hai?" |
-| 18 | أَن | an | کہ، تاکہ | ke, taake | that, to | 616 martaba | "Ye lafz Quran mein 616 martaba aaya hai — maani pata hai?" |
-| 19 | آمَنَ | amana | وہ ایمان لایا | woh imaan laya | he believed | 537 martaba | "Ye lafz Quran mein 537 martaba aaya hai — maani pata hai?" |
-| 20 | يَوْم | yawm | دن | din | day | 475 martaba | "Ye lafz Quran mein 475 martaba aaya hai — maani pata hai?" |
-| 21 | عَن | 'an | سے، بارے میں | se, baare mein | from, about | 465 martaba | "Ye lafz Quran mein 465 martaba aaya hai — maani pata hai?" |
-| 22 | أَرْض | ard | زمین | zameen | earth, land | 461 martaba | "Ye lafz Quran mein 461 martaba aaya hai — maani pata hai?" |
-| 23 | إِذَا | idha | جب | jab | when, whenever | 423 martaba | "Ye lafz Quran mein 423 martaba aaya hai — maani pata hai?" |
-| 24 | قَد | qad | بے شک، پہلے ہی | beshak, pehle hi | indeed, already | 406 martaba | "Ye lafz Quran mein 406 martaba aaya hai — maani pata hai?" |
-| 25 | قَوْم | qawm | قوم، لوگ | qaum, log | a people, community | 383 martaba | "Ye lafz Quran mein 383 martaba aaya hai — maani pata hai?" |
-| 26 | عَلِمَ | 'alima | اس نے جانا | us ne jaana | he knew | 382 martaba | "Ye lafz Quran mein 382 martaba aaya hai — maani pata hai?" |
+## Day 15–27 — Wohi 13 hisse, doosri martaba gehrai se
+Har hisse ke woh alfaz jo pehli martaba reh gaye thay, plus 'is dua mein hum Allah se kya keh rahe hain' wali samajh. Hook: "Ye dua roz parhte hain — aaj dil se samjhein."
 
-Har word-reel ka script template: Hook (2s) → lafz + talafuz (5s) → maani Urdu/Roman/English (8s) → 'ye lafz Quran mein X martaba hai' (4s) → 'Save karein, kal agla lafz — follow karein' (3s). Caption mein lafz, maani, frequency aur hashtags: #SamajhKarNamaz #QuranWords #RozEkLafz
+## Day 28–30 — Recap
+- Day 28: Poori namaz ek nazar mein (13 hisse, har ek ka ek jumla maani).
+- Day 29: Quiz challenge — 5 alfaz, jawab comments mein.
+- Day 30: "30 din mukammal" + agle marhalay ka elaan (jo Rizwan decide kare).
 
-## Day 27–29 — Namaz ki duayein lafz-ba-lafz
-
-- **Day 27:** ۵۔ سورۃ الفاتحہ / 5. Surah Al-Fatiha (Source: Quran 1:2-7) — hook: "Roz parhte hain, aaj samajh kar parhein." 3-4 aham alfaz ke maani dikhayein, poora tarjama website ki taraf ishara.
-- **Day 28:** ۱۰۔ تشہد (التحیات) / 10. Tashahhud (Attahiyat) (Source: Sahih al-Bukhari 831) — hook: "Roz parhte hain, aaj samajh kar parhein." 3-4 aham alfaz ke maani dikhayein, poora tarjama website ki taraf ishara.
-- **Day 29:** ۱۱۔ درودِ ابراہیمی / 11. Durood-e-Ibrahimi (Source: Sahih al-Bukhari 3370) — hook: "Roz parhte hain, aaj samajh kar parhein." 3-4 aham alfaz ke maani dikhayein, poora tarjama website ki taraf ishara.
-
-## Day 30 — Recap + Quiz challenge
-
-**Hook:** "25 alfaz seekh liye — ab test dein!" 5 alfaz flash karke maani poochein, jawab comments mein mangwayein. Caption mein agle 25 alfaz (Level 2) ka elaan.
-
-## Automation ka tareeqa
-
-1. Rizwan Instagram account banaye (naam: Samajh Kar Namaz), bio: 'Roz ek lafz 🕌 Namaz lafz-ba-lafz + Quran ke aam alfaz | Urdu · Roman · English'.
-2. Account Muse se connect kare (Instagram connector) — phir Jarvis roz reel tayyar karke upload karega, pehli kuch reels Rizwan ki approval se, phir schedule par.
-3. Roz ka waqt: shaam 7–9 baje PKT (Pakistan audience active). Har reel ke saath caption + hashtags tayyar milenge.
-4. Har hafte ek din sirf comments ke sawalon ka jawab / dohraai — naya content nahi.
+## Automation
+Jarvis roz script, animated video (Remotion), AI voiceover, caption + hashtags tayyar karke upload karega. Pehli kuch reels Rizwan ki approval se, phir schedule par. Urdu text aur maani ki accuracy check har reel se pehle lazmi.

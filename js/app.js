@@ -10,12 +10,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ---------- UI text (dono zubano mein) ---------- */
 const T={
-  tagline:{urdu:"نماز کی دعاؤں کا لفظ بہ لفظ ترجمہ اور قرآن کے 100 سب سے زیادہ آنے والے الفاظ — تاکہ نماز صرف پڑھی نہ جائے، سمجھی بھی جائے۔ · Word-by-word meaning of the prayer, with English.",
-           roman:"Namaz ki duaaon ka lafz-ba-lafz tarjama, aur Quran ke 100 sab se zyada aane wale alfaz — taake namaz sirf parhi na jaye, samjhi bhi jaye."},
+  tagline:{urdu:"نماز کی دعاؤں کا لفظ بہ لفظ ترجمہ — تکبیر سے سلام تک۔ تاکہ نماز صرف پڑھی نہ جائے، سمجھی بھی جائے۔ · Word-by-word meaning of the prayer, with English.",
+           roman:"Namaz ki duaaon ka lafz-ba-lafz tarjama — Takbeer se Salam tak. Taake namaz sirf parhi na jaye, samjhi bhi jaye."},
   tabNamaz:{urdu:"نماز لفظ بہ لفظ",roman:"Namaz Lafz-ba-Lafz"},
   tabAlfaz:{urdu:"قرآن کے 100 الفاظ",roman:"Quran ke 100 Alfaz"},
   tabQuiz:{urdu:"کوئز",roman:"Quiz"},
-  dailyLabel:{urdu:"آج کا لفظ — روز کی ریل",roman:"AAJ KA LAFZ — ROZ KI REEL"},
+  dailyLabel:{urdu:"آج کی دعا — روز کی ریل",roman:"AAJ KI DUA — ROZ KI REEL"},
   continueBtn:{urdu:"سیکھنا جاری رکھیں",roman:"Seekhna jaari rakhein"},
   namazH:{urdu:"نماز لفظ بہ لفظ · Prayer, word by word",roman:"Namaz Lafz-ba-Lafz"},
   namazSub:{urdu:"ہر دعا: پہلے پوری عربی، پھر ہر لفظ کا معنی، پھر پورا ترجمہ۔ ہر دعا کے ساتھ اس کا حوالہ دیا ہے۔ کسی لفظ پر ٹیپ کریں تو وہ نمایاں ہو جائے گا۔",
@@ -56,13 +56,13 @@ const T={
   cover25:{urdu:c=>`اس کا مطلب: قرآن کا تقریباً ${c} حصہ اب پہچانا ہوا لگے گا، ان شاء اللہ۔`,roman:c=>`Is ka matlab: Quran ka taqreeban ${c} hissa ab pehchana hua lagega, In Sha Allah.`},
   coverStart:{urdu:"پہلے 25 الفاظ سیکھ لیں — قرآن کا 36.5% حصہ پہچانا ہوا لگنے لگے گا۔",roman:"Pehle 25 alfaz seekh lein — Quran ka 36.5% hissa pehchana hua lagne lagega."},
   allDone:{urdu:"ماشاء اللہ! سارے 100 الفاظ مکمل — اب کوئز میں خود کو آزمائیں۔",roman:"MashaAllah! Saare 100 alfaz mukammal — ab quiz mein khud ko aazmayein."},
-  shareBtn:{urdu:"آج کا لفظ شیئر کریں",roman:"Aaj ka lafz share karein"},
+  shareBtn:{urdu:"آج کی دعا شیئر کریں",roman:"Aaj ki dua share karein"},
   how1T:{urdu:"1۔ نماز سمجھیں",roman:"1. Namaz samjhein"},
   how1:{urdu:"ہر دعا لفظ بہ لفظ پڑھیں — عربی، معنی اور پورا ترجمہ ساتھ ساتھ۔",roman:"Har dua lafz-ba-lafz parhein — Arabic, maani aur poora tarjama saath saath."},
-  how2T:{urdu:"2۔ الفاظ سیکھیں",roman:"2. Alfaz seekhein"},
-  how2:{urdu:"روز 4–5 الفاظ۔ پہلے 25 الفاظ ہی قرآن کا 36.5% ہیں۔",roman:"Roz 4–5 alfaz. Pehle 25 alfaz hi Quran ka 36.5% hain."},
+  how2T:{urdu:"2۔ قدم بہ قدم چلیں",roman:"2. Qadam-ba-qadam chalein"},
+  how2:{urdu:"تکبیر سے سلام تک 13 حصے، ایک ایک کر کے۔ جو مکمل ہو جائے نشان لگا دیں۔",roman:"Takbeer se Salam tak 13 hisse, ek ek karke. Jo mukammal ho jaye nishan laga dein."},
   how3T:{urdu:"3۔ خود کو آزمائیں",roman:"3. Khud ko aazmayein"},
-  how3:{urdu:"فلیش کارڈ اور کوئز سے یاد پکی کریں، روز کا سلسلہ نہ ٹوٹے۔",roman:"Flashcard aur quiz se yaad pakki karein, roz ka silsila na toote."},
+  how3:{urdu:"معنی چھپا کر خود بتائیں، پھر ٹیپ کر کے دیکھیں۔ روز کا سلسلہ نہ ٹوٹے۔",roman:"Maani chhupa kar khud batayein, phir tap karke dekhein. Roz ka silsila na toote."},
   streak:{urdu:n=>`🔥 ${n} دن کا سلسلہ — ماشاء اللہ، جاری رکھیں!`,roman:n=>`🔥 ${n} din ka silsila — MashaAllah, jaari rakhein!`},
   streakStart:{urdu:"🌱 آج پہلا دن ہے — روز 10 منٹ، بس۔",roman:"🌱 Aaj pehla din hai — roz 10 minute, bas."},
   namazDoneOf:{urdu:n=>`نماز کے حصے مکمل: ${n} / 13`,roman:n=>`Namaz ke hisse mukammal: ${n} / 13`},
@@ -110,15 +110,16 @@ document.querySelectorAll('nav button[data-tab]').forEach(btn=>{
 
 /* ---------- Daily word + continue ---------- */
 let learned=new Set(store.get('learned',[]));
-function dailyWord(){
+function dailyDua(){
   const now=new Date(),start=new Date(now.getFullYear(),0,0);
-  return WORDS[Math.floor((now-start)/86400000)%WORDS.length];
+  const i=Math.floor((now-start)/86400000)%NAMAZ.length;
+  return {d:NAMAZ[i],i};
 }
 function renderDaily(){
-  const w=dailyWord();
-  $('#dailyArabic').textContent=w[1];
-  $('#dailyMeaning').innerHTML=`${esc(w[2])} — ${meaningHTML(wordMeaning(w))} <span lang="en">(${esc(w[4])})</span>`;
-  $('#dailyFreq').textContent=`${t('freq')(w[5])} · ${t('rank')(w[0])}`;
+  const {d,i}=dailyDua();
+  $('#dailyArabic').textContent=d.arabic;
+  $('#dailyMeaning').innerHTML=meaningHTML(lang==='urdu'?NAMAZ_URDU[i].title:d.title);
+  $('#dailyFreq').textContent=`${t('source')}: ${d.ref}`;
 }
 function toast(msg){const el=$('#toast');el.innerHTML=meaningHTML(msg);el.classList.add('show');
   clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600);}
@@ -134,19 +135,18 @@ function toast(msg){const el=$('#toast');el.innerHTML=meaningHTML(msg);el.classL
 })();
 function renderStreak(){$('#streakChip').innerHTML=meaningHTML(window._streak>1?t('streak')(window._streak):t('streakStart'));}
 $('#shareBtn').onclick=async()=>{
-  const w=dailyWord();
-  const text=`Aaj ka lafz: ${w[1]} (${w[2]}) — ${w[3]} / ${WORDS_URDU[w[0]-1]} (${w[4]}). Quran mein ${w[5].toLocaleString()} martaba. — Samajh Kar Namaz`;
+  const {d,i}=dailyDua();
+  const text=`Aaj ki dua: ${d.title} — ${d.arabic} (${d.translit}) Maani: ${d.fullU} / ${NAMAZ_URDU[i].full} (${d.fullE}) Source: ${d.ref} — Samajh Kar Namaz`;
   try{
     if(navigator.share){await navigator.share({title:'Samajh Kar Namaz',text});}
     else{await navigator.clipboard.writeText(text);toast(t('copied'));}
   }catch(e){}
 };
 $('#continueBtn').onclick=()=>{
-  const next=WORDS.find(w=>!learned.has(w[0]));
-  showTab('alfaz');
-  if(next){$('#search').value='';$('#filter').value='remaining';renderWords();
-    const card=document.querySelector(`.wcard[data-rank="${next[0]}"]`);
-    if(card)card.scrollIntoView({behavior:'smooth',block:'center'});}
+  const next=NAMAZ.findIndex((d,i)=>!namazDone.has(i));
+  stepIdx=next>=0?next:0;stepMode=true;
+  syncToggle($('#stepBtn'),'step',true);renderNamaz();
+  $('#tab-namaz').scrollIntoView({behavior:'smooth'});
 };
 
 /* ---------- Namaz ---------- */
@@ -207,7 +207,7 @@ $('#hideBtn').onclick=function(){
 /* ---------- Quran words ---------- */
 let flip=false;
 function saveLearned(){store.set('learned',[...learned]);updateProgress();}
-function updateProgress(){
+function updateProgress(){if(!$('#learnedCount'))return;
   const n=learned.size;
   $('#learnedCount').textContent=t('learnedOf')(n);
   $('#learnedBar').style.width=n+'%';
@@ -215,7 +215,7 @@ function updateProgress(){
   const cover=n>=100?'55.4%':n>=50?'45.9%':n>=25?'36.5%':null;
   $('#coverText').textContent=n>=100?t('allDone'):cover?t('cover25')(cover):t('coverStart');
 }
-function renderWords(){
+function renderWords(){if(!$('#wordGrid'))return;
   const f=$('#search').value.trim().toLowerCase();
   const filter=$('#filter').value;
   const level=$('#level').value;
@@ -249,10 +249,10 @@ function renderWords(){
     };
   });
 }
-$('#search').addEventListener('input',renderWords);
-$('#filter').addEventListener('change',renderWords);
-$('#level').addEventListener('change',renderWords);
-$('#flipBtn').onclick=function(){
+if($('#search'))$('#search').addEventListener('input',renderWords);
+if($('#filter'))$('#filter').addEventListener('change',renderWords);
+if($('#level'))$('#level').addEventListener('change',renderWords);
+if($('#flipBtn'))$('#flipBtn').onclick=function(){
   flip=!flip;syncToggle(this,'flip',flip);
   $('#flipHint').hidden=!flip;renderWords();
 };
@@ -260,7 +260,7 @@ $('#flipBtn').onclick=function(){
 /* ---------- Quiz ---------- */
 let quiz=[],qIdx=0,score=0,answered=false;
 function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);}
-function renderQuizHome(){
+function renderQuizHome(){if(!$('#quizBox'))return;
   $('#quizBox').innerHTML=`<div class="quizCard"><p class="quizReady">${meaningHTML(t('quizReady'))}</p>
     <button class="btn primary big" id="startQuizBtn" type="button">${esc(t('quizStart'))}</button></div>`;
   $('#startQuizBtn').onclick=startQuiz;
@@ -308,8 +308,8 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=meaningHTML(t(el.dataset.i18n));});
   syncToggle($('#stepBtn'),'step',stepMode);
   syncToggle($('#hideBtn'),'hide',document.body.classList.contains('hideMeanings'));
-  syncToggle($('#flipBtn'),'flip',flip);
-  $('#flipHint').innerHTML=meaningHTML(t('flipHint'));
+  if($('#flipBtn'))syncToggle($('#flipBtn'),'flip',flip);
+  if($('#flipHint'))$('#flipHint').innerHTML=meaningHTML(t('flipHint'));
   renderDaily();renderStreak();renderNamaz();renderWords();updateProgress();
   if(!quiz.length||qIdx>=quiz.length)renderQuizHome();
 }
@@ -321,3 +321,22 @@ syncThemeBtn();applyFont();applyLang();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
+/* ---------- Animated header (halki si roshni ke zarre) ---------- */
+(function(){
+  const c=$('#bgCanvas');if(!c)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const ctx=c.getContext('2d');let W,H,pts=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
+    pts=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,s:Math.random()*.35+.08,o:Math.random()*.6+.25}));}
+  resize();addEventListener('resize',resize);
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle=`rgba(253,230,138,${p.o})`;ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
