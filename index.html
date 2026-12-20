@@ -13,6 +13,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 <a class="skip" href="#main">Seedha content par jayein / Skip to content</a>
@@ -46,12 +49,24 @@
   <div class="a" id="dailyArabic" lang="ar" dir="rtl">—</div>
   <div class="m" id="dailyMeaning">—</div>
   <div id="dailyFreq"></div>
-  <button class="btn light" id="continueBtn" type="button">▶ <span data-i18n="continueBtn"></span></button>
+  <div class="dailyBtns">
+    <button class="btn light" id="continueBtn" type="button">▶ <span data-i18n="continueBtn"></span></button>
+    <button class="btn ghostLight" id="shareBtn" type="button">↗ <span data-i18n="shareBtn"></span></button>
+  </div>
+  <div class="streak" id="streakChip"></div>
+</div>
+
+<div class="howto" aria-label="Kaise seekhein">
+  <div class="howStep"><span class="howNum">1</span><div><b data-i18n="how1T"></b><p data-i18n="how1"></p></div></div>
+  <div class="howStep"><span class="howNum">2</span><div><b data-i18n="how2T"></b><p data-i18n="how2"></p></div></div>
+  <div class="howStep"><span class="howNum">3</span><div><b data-i18n="how3T"></b><p data-i18n="how3"></p></div></div>
 </div>
 
 <section class="tabPage on" id="tab-namaz" role="tabpanel">
   <h2 data-i18n="namazH"></h2>
   <p class="sub" data-i18n="namazSub"></p>
+  <div class="progressCard"><p><b id="namazProgress"></b></p>
+    <div class="progressWrap"><div class="progressBar" id="namazBar"></div></div></div>
   <div class="controls">
     <button class="btn" id="stepBtn" type="button" aria-pressed="false"></button>
     <button class="btn" id="hideBtn" type="button" aria-pressed="false"></button>
@@ -79,6 +94,13 @@
       <option value="remaining">Baaki / Remaining</option>
       <option value="learned">Seekhe hue / Learned</option>
     </select>
+    <select id="level" aria-label="Level">
+      <option value="all">Level: Saare / All</option>
+      <option value="1">Level 1 · Alfaz 1–25</option>
+      <option value="2">Level 2 · Alfaz 26–50</option>
+      <option value="3">Level 3 · Alfaz 51–75</option>
+      <option value="4">Level 4 · Alfaz 76–100</option>
+    </select>
     <button class="btn" id="flipBtn" type="button" aria-pressed="false"></button>
   </div>
   <p class="sub" id="flipHint" hidden></p>
@@ -96,6 +118,7 @@
   <p><b>Sources:</b> Alfaz ki tadaad (frequency) <a href="https://corpus.quran.com" rel="noopener">Quranic Arabic Corpus</a> se. Namaz ki duaaon ke references har dua ke saath diye gaye hain.</p>
   <p>Ye ek volunteer (sadaqah jariyah) koshish hai. Koi ghalti nazar aaye to zaroor batayein — islaah kar di jayegi, In Sha Allah.</p>
 </footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/data.js"></script>
 <script src="js/urdu.js"></script>
 <script src="js/app.js"></script>

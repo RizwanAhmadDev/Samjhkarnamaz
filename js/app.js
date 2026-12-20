@@ -55,7 +55,21 @@ const T={
   meaningOf:{urdu:"اس کا معنی کیا ہے؟",roman:"is ka maani kya hai?"},
   cover25:{urdu:c=>`اس کا مطلب: قرآن کا تقریباً ${c} حصہ اب پہچانا ہوا لگے گا، ان شاء اللہ۔`,roman:c=>`Is ka matlab: Quran ka taqreeban ${c} hissa ab pehchana hua lagega, In Sha Allah.`},
   coverStart:{urdu:"پہلے 25 الفاظ سیکھ لیں — قرآن کا 36.5% حصہ پہچانا ہوا لگنے لگے گا۔",roman:"Pehle 25 alfaz seekh lein — Quran ka 36.5% hissa pehchana hua lagne lagega."},
-  allDone:{urdu:"ماشاء اللہ! سارے 100 الفاظ مکمل — اب کوئز میں خود کو آزمائیں۔",roman:"MashaAllah! Saare 100 alfaz mukammal — ab quiz mein khud ko aazmayein."}
+  allDone:{urdu:"ماشاء اللہ! سارے 100 الفاظ مکمل — اب کوئز میں خود کو آزمائیں۔",roman:"MashaAllah! Saare 100 alfaz mukammal — ab quiz mein khud ko aazmayein."},
+  shareBtn:{urdu:"آج کا لفظ شیئر کریں",roman:"Aaj ka lafz share karein"},
+  how1T:{urdu:"1۔ نماز سمجھیں",roman:"1. Namaz samjhein"},
+  how1:{urdu:"ہر دعا لفظ بہ لفظ پڑھیں — عربی، معنی اور پورا ترجمہ ساتھ ساتھ۔",roman:"Har dua lafz-ba-lafz parhein — Arabic, maani aur poora tarjama saath saath."},
+  how2T:{urdu:"2۔ الفاظ سیکھیں",roman:"2. Alfaz seekhein"},
+  how2:{urdu:"روز 4–5 الفاظ۔ پہلے 25 الفاظ ہی قرآن کا 36.5% ہیں۔",roman:"Roz 4–5 alfaz. Pehle 25 alfaz hi Quran ka 36.5% hain."},
+  how3T:{urdu:"3۔ خود کو آزمائیں",roman:"3. Khud ko aazmayein"},
+  how3:{urdu:"فلیش کارڈ اور کوئز سے یاد پکی کریں، روز کا سلسلہ نہ ٹوٹے۔",roman:"Flashcard aur quiz se yaad pakki karein, roz ka silsila na toote."},
+  streak:{urdu:n=>`🔥 ${n} دن کا سلسلہ — ماشاء اللہ، جاری رکھیں!`,roman:n=>`🔥 ${n} din ka silsila — MashaAllah, jaari rakhein!`},
+  streakStart:{urdu:"🌱 آج پہلا دن ہے — روز 10 منٹ، بس۔",roman:"🌱 Aaj pehla din hai — roz 10 minute, bas."},
+  namazDoneOf:{urdu:n=>`نماز کے حصے مکمل: ${n} / 13`,roman:n=>`Namaz ke hisse mukammal: ${n} / 13`},
+  markDone:{urdu:"مکمل نشان لگائیں",roman:"Mukammal mark karein"},
+  done:{urdu:"✓ مکمل",roman:"✓ Mukammal"},
+  copied:{urdu:"آج کا لفظ کاپی ہو گیا — جہاں چاہیں شیئر کریں۔",roman:"Aaj ka lafz copy ho gaya — jahan chahein share karein."},
+  level:{urdu:n=>`لیول ${n}`,roman:n=>`Level ${n}`}
 };
 const t=k=>T[k][lang];
 
@@ -106,6 +120,27 @@ function renderDaily(){
   $('#dailyMeaning').innerHTML=`${esc(w[2])} — ${meaningHTML(wordMeaning(w))} <span lang="en">(${esc(w[4])})</span>`;
   $('#dailyFreq').textContent=`${t('freq')(w[5])} · ${t('rank')(w[0])}`;
 }
+function toast(msg){const el=$('#toast');el.innerHTML=meaningHTML(msg);el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600);}
+(function streak(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const last=store.get('lastVisit',null);let n=store.get('streak',0);
+  if(last!==today.getTime()){
+    const yest=today.getTime()-86400000;
+    n=(last===yest)?n+1:1;
+    store.set('streak',n);store.set('lastVisit',today.getTime());
+  }
+  window._streak=n;
+})();
+function renderStreak(){$('#streakChip').innerHTML=meaningHTML(window._streak>1?t('streak')(window._streak):t('streakStart'));}
+$('#shareBtn').onclick=async()=>{
+  const w=dailyWord();
+  const text=`Aaj ka lafz: ${w[1]} (${w[2]}) — ${w[3]} / ${WORDS_URDU[w[0]-1]} (${w[4]}). Quran mein ${w[5].toLocaleString()} martaba. — Samajh Kar Namaz`;
+  try{
+    if(navigator.share){await navigator.share({title:'Samajh Kar Namaz',text});}
+    else{await navigator.clipboard.writeText(text);toast(t('copied'));}
+  }catch(e){}
+};
 $('#continueBtn').onclick=()=>{
   const next=WORDS.find(w=>!learned.has(w[0]));
   showTab('alfaz');
@@ -115,12 +150,14 @@ $('#continueBtn').onclick=()=>{
 };
 
 /* ---------- Namaz ---------- */
-let stepMode=false,stepIdx=0;
+let stepMode=false,stepIdx=0,namazDone=new Set(store.get('namazDone',[]));
 function duaHTML(d,i){
   const u=NAMAZ_URDU[i];
   const title=lang==='urdu'?`<span class="urdu" lang="ur" dir="rtl">${esc(u.title)}</span>`:esc(d.title);
   const full=lang==='urdu'?u.full:d.fullU;
-  return `<section class="dua"><h3>${title}</h3><div class="ref">${t('source')}: ${esc(d.ref)}</div>
+  return `<section class="dua ${namazDone.has(i)?'completed':''}"><div class="duaHead"><h3>${title}</h3>
+  <button class="doneBtn ${namazDone.has(i)?'done':''}" data-done="${i}" aria-pressed="${namazDone.has(i)}">${namazDone.has(i)?t('done'):t('markDone')}</button></div>
+  <div class="ref">${t('source')}: ${esc(d.ref)}</div>
   <div class="arabic" lang="ar" dir="rtl">${esc(d.arabic)}</div><div class="translit">${esc(d.translit)}</div>
   <div class="words">${d.words.map((w,j)=>`<div class="word" tabindex="0" role="button" aria-label="${esc(w[1])}">
     <div class="a" lang="ar">${esc(w[0])}</div><div class="r">${esc(w[1])}</div>
@@ -143,6 +180,13 @@ function renderNamaz(){
   }else{
     $('#namazList').innerHTML=NAMAZ.map(duaHTML).join('');
   }
+  $('#namazProgress').textContent=t('namazDoneOf')(namazDone.size);
+  $('#namazBar').style.width=(namazDone.size/NAMAZ.length*100)+'%';
+  document.querySelectorAll('[data-done]').forEach(btn=>{
+    btn.onclick=()=>{const i=+btn.dataset.done;
+      namazDone.has(i)?namazDone.delete(i):namazDone.add(i);
+      store.set('namazDone',[...namazDone]);renderNamaz();};
+  });
   document.querySelectorAll('.word').forEach(chip=>{
     const toggle=()=>{
       if(document.body.classList.contains('hideMeanings'))chip.classList.toggle('revealed');
@@ -174,14 +218,16 @@ function updateProgress(){
 function renderWords(){
   const f=$('#search').value.trim().toLowerCase();
   const filter=$('#filter').value;
+  const level=$('#level').value;
   const list=WORDS.filter(w=>{
+    if(level!=='all'&&Math.ceil(w[0]/25)!==+level)return false;
     if(filter==='learned'&&!learned.has(w[0]))return false;
     if(filter==='remaining'&&learned.has(w[0]))return false;
     return !f||w[1].includes(f)||WORDS_URDU[w[0]-1].includes(f)||w[2].toLowerCase().includes(f)||w[3].toLowerCase().includes(f)||w[4].toLowerCase().includes(f);
   });
   $('#wordGrid').innerHTML=list.map(w=>`
   <div class="wcard ${learned.has(w[0])?'learned':''}" data-rank="${w[0]}">
-    <div class="rank">#${w[0]}</div><div class="a" lang="ar" dir="rtl">${esc(w[1])}</div><div class="r">${esc(w[2])}</div>
+    <div class="rank">#${w[0]} · <span class="levelTag">${t('level')(Math.ceil(w[0]/25))}</span></div><div class="a" lang="ar" dir="rtl">${esc(w[1])}</div><div class="r">${esc(w[2])}</div>
     <div class="meaning ${flip?'hidden':''}">
       <div class="u ${lang==='urdu'?'urdu':''}" ${lang==='urdu'?'lang="ur" dir="rtl"':''}>${esc(wordMeaning(w))}</div>
       <div class="e" lang="en">${esc(w[4])}</div>
@@ -205,6 +251,7 @@ function renderWords(){
 }
 $('#search').addEventListener('input',renderWords);
 $('#filter').addEventListener('change',renderWords);
+$('#level').addEventListener('change',renderWords);
 $('#flipBtn').onclick=function(){
   flip=!flip;syncToggle(this,'flip',flip);
   $('#flipHint').hidden=!flip;renderWords();
@@ -263,7 +310,7 @@ function applyLang(){
   syncToggle($('#hideBtn'),'hide',document.body.classList.contains('hideMeanings'));
   syncToggle($('#flipBtn'),'flip',flip);
   $('#flipHint').innerHTML=meaningHTML(t('flipHint'));
-  renderDaily();renderNamaz();renderWords();updateProgress();
+  renderDaily();renderStreak();renderNamaz();renderWords();updateProgress();
   if(!quiz.length||qIdx>=quiz.length)renderQuizHome();
 }
 $('#langUrdu').onclick=()=>{lang='urdu';store.set('lang',lang);applyLang();};
@@ -271,3 +318,6 @@ $('#langRoman').onclick=()=>{lang='roman';store.set('lang',lang);applyLang();};
 
 /* ---------- Init ---------- */
 syncThemeBtn();applyFont();applyLang();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
