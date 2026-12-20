@@ -156,3 +156,20 @@ header{position:relative;overflow:hidden}
 header>*:not(#bgCanvas){position:relative;z-index:1}
 .dua{animation:fade .35s ease}
 .word{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+
+/* v6 — quran.com jaisi saaf tartib: uniform word grid + speaker */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;direction:rtl}
+.word{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.15rem;padding:1rem .6rem .85rem;min-height:158px;border-radius:16px;background:var(--card)}
+.word .a{font-size:calc(1.9rem * var(--arabicScale));line-height:1.6;text-align:center}
+.word .r{font-size:.82rem;font-style:italic}
+.word .u{font-size:1rem;text-align:center;line-height:1.5}
+.word .e{font-size:.8rem;text-align:center}
+.speakBtn{position:absolute;top:.45rem;inset-inline-start:.45rem;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--chipLine);background:var(--chip);color:var(--green);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .15s;z-index:2}
+.speakBtn:hover{background:#14532d;color:#fff;border-color:#14532d}
+.speakBtn.playing{background:var(--gold);color:#fff;border-color:var(--gold)}
+.duaActions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .2rem}
+.actBtn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--green);font-weight:700;cursor:pointer;font-size:.9rem;transition:all .15s}
+.actBtn:hover{border-color:var(--greenBright);box-shadow:var(--shadow)}
+.actBtn.playing{background:var(--gold);color:#fff;border-color:var(--gold)}
+.arabic{background:var(--chip);border:1px solid var(--chipLine);border-radius:16px;padding:1rem 1.2rem}
+@media(max-width:560px){.words{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.word{min-height:146px}}

@@ -73,6 +73,21 @@ const T={
 };
 const t=k=>T[k][lang];
 
+/* ---------- Sunna (speaker) — browser ki Arabic awaz ---------- */
+function speakArabic(text,btn){
+  try{
+    if(!('speechSynthesis' in window)){toast(lang==='urdu'?'اس ڈیوائس پر آواز دستیاب نہیں۔':'Is device par awaz dastiyab nahi.');return;}
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ar-SA';u.rate=.72;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ar'));
+    if(v)u.voice=v;
+    if(btn){btn.classList.add('playing');u.onend=u.onerror=()=>btn.classList.remove('playing');}
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+
 /* ---------- Meaning helpers ---------- */
 function wordMeaning(w){ // WORDS item -> selected-language meaning
   return lang==='urdu'?WORDS_URDU[w[0]-1]:w[3];
@@ -158,8 +173,13 @@ function duaHTML(d,i){
   return `<section class="dua ${namazDone.has(i)?'completed':''}"><div class="duaHead"><h3>${title}</h3>
   <button class="doneBtn ${namazDone.has(i)?'done':''}" data-done="${i}" aria-pressed="${namazDone.has(i)}">${namazDone.has(i)?t('done'):t('markDone')}</button></div>
   <div class="ref">${t('source')}: ${esc(d.ref)}</div>
+  <div class="duaActions">
+    <button class="actBtn" data-speak-dua="${i}" type="button" aria-label="Poori dua sunein">🔊 ${lang==='urdu'?'پوری دعا سنیں':'Poori dua sunein'}</button>
+    <button class="actBtn" data-copy-dua="${i}" type="button" aria-label="Dua copy karein">⧉ ${lang==='urdu'?'کاپی کریں':'Copy karein'}</button>
+  </div>
   <div class="arabic" lang="ar" dir="rtl">${esc(d.arabic)}</div><div class="translit">${esc(d.translit)}</div>
   <div class="words">${d.words.map((w,j)=>`<div class="word" tabindex="0" role="button" aria-label="${esc(w[1])}">
+    <button class="speakBtn" data-speak-word="${i}:${j}" type="button" aria-label="${esc(w[1])} sunein">🔊</button>
     <div class="a" lang="ar">${esc(w[0])}</div><div class="r">${esc(w[1])}</div>
     <div class="u ${lang==='urdu'?'urdu':''}" ${lang==='urdu'?'lang="ur" dir="rtl"':''}>${esc(lang==='urdu'?u.words[j]:w[2])}</div>
     <div class="e" lang="en">${esc(w[3])}</div></div>`).join('')}</div>
@@ -186,6 +206,17 @@ function renderNamaz(){
     btn.onclick=()=>{const i=+btn.dataset.done;
       namazDone.has(i)?namazDone.delete(i):namazDone.add(i);
       store.set('namazDone',[...namazDone]);renderNamaz();};
+  });
+  document.querySelectorAll('[data-speak-dua]').forEach(btn=>{
+    btn.onclick=()=>speakArabic(NAMAZ[+btn.dataset.speakDua].arabic,btn);
+  });
+  document.querySelectorAll('[data-copy-dua]').forEach(btn=>{
+    btn.onclick=async()=>{const d=NAMAZ[+btn.dataset.copyDua];
+      try{await navigator.clipboard.writeText(`${d.arabic}\n${d.translit}\n${d.fullU} (${d.fullE}) — ${d.ref}`);toast(t('copied'));}catch(e){}};
+  });
+  document.querySelectorAll('[data-speak-word]').forEach(btn=>{
+    btn.onclick=e=>{e.stopPropagation();const [i,j]=btn.dataset.speakWord.split(':').map(Number);
+      speakArabic(NAMAZ[i].words[j][0],btn);};
   });
   document.querySelectorAll('.word').forEach(chip=>{
     const toggle=()=>{
