@@ -6,9 +6,13 @@ const store = {
 };
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 let lang = store.get('lang', 'urdu') === 'roman' ? 'roman' : 'urdu';
-let fontScale = store.get('fontScale', 1) === 1.25 ? 1.25 : 1;
+const FONT_SCALES = [1, 1.15, 1.3, 1.45];
+let fontStep = Math.max(0, FONT_SCALES.findIndex(scale => scale >= store.get('fontScale', 1)));
 let done = new Set((Array.isArray(store.get('namazDone', [])) ? store.get('namazDone', []) : []).filter(i => Number.isInteger(i) && i >= 0 && i < NAMAZ.length));
 let stepMode = false, stepIndex = 0, hideMeanings = false, speakingButton = null;
+let openSections = new Set([0]);
+let voiceState = 'checking', selectedVoice = null;
+const urduDigits = value => String(value).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[digit]);
 const T = {
   heroKicker:{urdu:'تکبیر سے سلام تک · ۱۳ حصے',roman:'Takbeer se Salam tak · 13 hisse'},
   heroTitle:{urdu:'نماز کو سمجھیں، لفظ بہ لفظ',roman:'Namaz ko samjhein, lafz-ba-lafz'},
@@ -17,7 +21,7 @@ const T = {
   sectionKicker:{urdu:'آپ کا نماز کا سفر',roman:'Aap ka Namaz ka safar'},
   sectionTitle:{urdu:'نماز کے ۱۳ حصے',roman:'Namaz ke 13 hisse'},
   sectionIntro:{urdu:'پہلے پوری دعا پڑھیں، پھر لفظ بہ لفظ معنی دیکھیں، آخر میں مکمل ترجمہ۔',roman:'Pehle poori dua parhein, phir lafz-ba-lafz maani dekhein, aakhir mein poora tarjama.'},
-  progress:n=>lang==='urdu'?`${n} / ۱۳ مکمل`:`${n} / 13 mukammal`,
+  progress:n=>lang==='urdu'?`${urduDigits(n)} / ۱۳ مکمل`:`${n} / 13 mukammal`,
   step:{urdu:'مرحلہ وار',roman:'Step-by-step'},
   hide:{urdu:'معنی چھپائیں',roman:'Maani chhupayein'},
   on:{urdu:'چالو',roman:'ON'},off:{urdu:'بند',roman:'OFF'},
@@ -32,9 +36,9 @@ const T = {
   fullLabel:{urdu:'مکمل ترجمہ',roman:'Poora tarjama'},
   show:{urdu:'معنی دیکھیں',roman:'Maani dekhein'},
   conceal:{urdu:'معنی چھپائیں',roman:'Maani chhupayein'},
-  prev:{urdu:'← پچھلا حصہ',roman:'← Pichla hissa'},
-  next:{urdu:'اگلا حصہ →',roman:'Agla hissa →'},
-  part:(n,total)=>lang==='urdu'?`حصہ ${n} / ${total}`:`Hissa ${n} / ${total}`,
+  prev:{urdu:'پچھلا حصہ →',roman:'← Pichla hissa'},
+  next:{urdu:'← اگلا حصہ',roman:'Agla hissa →'},
+  part:(n,total)=>lang==='urdu'?`حصہ ${urduDigits(n)} / ${urduDigits(total)}`:`Hissa ${n} / ${total}`,
   copied:{urdu:'دعا، ترجمہ اور حوالہ کاپی ہو گئے۔',roman:'Dua, tarjama aur hawala copy ho gaye.'},
   copyFail:{urdu:'کاپی نہیں ہو سکا۔ دوبارہ کوشش کریں۔',roman:'Copy nahi ho saka. Dobara koshish karein.'},
   voiceFinding:{urdu:'عربی آواز تلاش کی جا رہی ہے…',roman:'Arabic voice dhoond rahe hain…'},
@@ -52,31 +56,41 @@ function toast(message) {
   const node = $('#toast'); node.textContent = message; node.classList.add('is-visible');
   clearTimeout(node._timer); node._timer = setTimeout(() => node.classList.remove('is-visible'), 3500);
 }
+function syncFont() {
+  document.documentElement.style.setProperty('--arabic-scale', FONT_SCALES[fontStep]);
+  document.documentElement.style.setProperty('--meaning-scale', FONT_SCALES[fontStep]);
+  const decrease = fontStep === FONT_SCALES.length - 1;
+  $('#fontBtn').textContent = decrease ? 'A−' : 'A+';
+  $('#fontBtn').setAttribute('aria-label', decrease ? 'Reset text size' : 'Increase text size');
+  $('#fontBtn').title = decrease ? 'Reset text size' : 'Increase text size';
+}
+function detectArabicVoice() {
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    voiceState = 'unsupported'; selectedVoice = null;
+  } else {
+    const voices = speechSynthesis.getVoices();
+    selectedVoice = voices.find(voice => /^ar[-_]SA$/i.test(voice.lang)) || voices.find(voice => /^ar([-_]|$)/i.test(voice.lang)) || null;
+    voiceState = selectedVoice ? 'ready' : 'missing';
+  }
+  updateAudioControls();
+}
+function updateAudioControls() {
+  const message = voiceState === 'unsupported' ? t('speechMissing') : voiceState === 'missing' ? t('voiceMissing') : t('help');
+  $('#speechHelp').textContent = message;
+  document.querySelectorAll('[data-speak-word],[data-speak-dua]').forEach(button => {
+    button.disabled = voiceState !== 'ready';
+    button.title = voiceState === 'ready' ? button.getAttribute('aria-label') || t('listenDua') : message;
+  });
+}
 function stopSpeech() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   speakingButton?.classList.remove('is-speaking'); speakingButton = null;
 }
-async function arabicVoice() {
-  const synth = window.speechSynthesis;
-  let voices = synth.getVoices();
-  if (!voices.length) {
-    toast(t('voiceFinding'));
-    await new Promise(resolve => {
-      const finish = () => { clearTimeout(timer); synth.removeEventListener('voiceschanged', finish); resolve(); };
-      const timer = setTimeout(finish, 1600);
-      synth.addEventListener('voiceschanged', finish, {once:true});
-    });
-    voices = synth.getVoices();
-  }
-  return voices.find(voice => /^ar[-_]SA$/i.test(voice.lang)) || voices.find(voice => /^ar([-_]|$)/i.test(voice.lang));
-}
-async function speakArabic(text, button) {
-  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) { toast(t('speechMissing')); return; }
-  const voice = await arabicVoice();
-  if (!voice) { toast(t('voiceMissing')); return; }
+function speakArabic(text, button) {
+  if (voiceState !== 'ready' || !selectedVoice) { detectArabicVoice(); return; }
   stopSpeech();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'ar-SA'; utterance.voice = voice; utterance.rate = .78;
+  utterance.lang = 'ar-SA'; utterance.voice = selectedVoice; utterance.rate = .78;
   speakingButton = button; button.classList.add('is-speaking');
   utterance.onend = () => { button.classList.remove('is-speaking'); if (speakingButton === button) speakingButton = null; };
   utterance.onerror = event => {
@@ -87,7 +101,7 @@ async function speakArabic(text, button) {
 }
 async function copyDua(index) {
   const dua = NAMAZ[index], urdu = NAMAZ_URDU[index];
-  const text = [dua.title, dua.arabic, dua.translit, lang === 'urdu' ? urdu.full : dua.fullU, dua.fullE, 'Source: ' + dua.ref].join('\n');
+  const text = [dua.title, dua.arabic, dua.translit, lang === 'urdu' ? urdu.full : dua.fullU, dua.fullE, t('source') + ': ' + dua.ref].join('\n');
   try {
     if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
     else {
@@ -112,11 +126,17 @@ function updateProgress() {
   $('#progressCount').textContent = t('progress')(done.size);
   $('#progressTrack').setAttribute('aria-valuenow', String(done.size));
   $('#progressBar').style.width = `${done.size / NAMAZ.length * 100}%`;
+  $('#jumpList').innerHTML = NAMAZ.map((dua, index) => {
+    const title = (lang === 'urdu' ? NAMAZ_URDU[index].title : dua.title).replace(/^[۰-۹٠-٩0-9]+[۔.]\s*/, '');
+    return `<button class="jump-chip ${done.has(index) ? 'is-complete' : ''}" type="button" data-jump="${index}" aria-label="${esc(dua.title)}${done.has(index) ? ', completed' : ''}" ${stepMode && stepIndex === index ? 'aria-current="step"' : ''}>${lang === 'urdu' ? urduDigits(index + 1) : index + 1}${lang === 'urdu' ? '۔' : '.'} ${esc(title)}${done.has(index) ? ' <span aria-hidden="true">✓</span>' : ''}</button>`;
+  }).join('');
 }
 function cardHTML(dua, index) {
   const urdu = NAMAZ_URDU[index];
   const title = lang === 'urdu' ? meaning(urdu.title) : esc(dua.title);
   const selectedFull = lang === 'urdu' ? urdu.full : dua.fullU;
+  const expanded = stepMode || openSections.has(index);
+  const arabicLines = index === 4 ? dua.arabic.split('۝').map((line, number, lines) => `<span class="ayah-line">${esc(line.trim())}${number < lines.length - 1 ? ' ۝' : ''}</span>`).join('') : esc(dua.arabic);
   const words = dua.words.map((word, number) => `
     <div class="dua-word" data-word-card="${index}:${number}">
       <div class="word-arabic arabic-font" lang="ar" dir="rtl">${esc(word[0])}</div>
@@ -125,17 +145,18 @@ function cardHTML(dua, index) {
       <div class="word-english" lang="en" ${hideMeanings ? 'aria-hidden="true"' : ''}>${esc(word[3])}</div>
       <div class="word-actions">
         <button class="word-reveal" type="button" data-reveal="${index}:${number}" aria-expanded="false" ${hideMeanings ? '' : 'hidden'}>${t('show')}</button>
-        <button class="speaker-button" type="button" data-speak-word="${index}:${number}" aria-label="${esc(t('listenWord')(word[1]))}">${speakerIcon}</button>
+        <button class="speaker-button" type="button" data-speak-word="${index}:${number}" aria-label="${esc(t('listenWord')(word[1]))}" aria-describedby="speechHelp">${speakerIcon}</button>
       </div>
     </div>`).join('');
-  return `<article class="dua-card ${done.has(index) ? 'is-complete' : ''}" tabindex="-1" data-dua="${index}">
-    <div class="dua-header"><h3>${title}</h3><span class="reference">${t('source')}: ${esc(dua.ref)}</span></div>
+  return `<article class="dua-card ${done.has(index) ? 'is-complete' : ''}" id="dua-${index}" tabindex="-1" data-dua="${index}">
+    <div class="dua-header"><h3><button class="collapse-button" type="button" data-expand="${index}" aria-expanded="${expanded}" aria-controls="dua-body-${index}"><span class="collapse-mark" aria-hidden="true">${expanded ? '−' : '+'}</span>${title}</button></h3><span class="reference">${t('source')}: ${esc(dua.ref)}</span></div>
+    <div class="dua-body" id="dua-body-${index}" ${expanded ? '' : 'hidden'}>
     <div class="dua-actions">
-      <button class="action-button" type="button" data-speak-dua="${index}">${speakerIcon} ${t('listenDua')}</button>
+      <button class="action-button" type="button" data-speak-dua="${index}" aria-label="${esc(t('listenDua'))}" aria-describedby="speechHelp">${speakerIcon} ${t('listenDua')}</button>
       <button class="action-button" type="button" data-copy="${index}">${t('copy')}</button>
       <button class="action-button" type="button" data-done="${index}" aria-pressed="${done.has(index)}">${done.has(index) ? t('marked') : t('mark')}</button>
     </div>
-    <p class="dua-arabic arabic-font" lang="ar" dir="rtl">${esc(dua.arabic)}</p>
+    <p class="dua-arabic arabic-font ${index === 4 ? 'fatiha-lines' : ''}" lang="ar" dir="rtl">${arabicLines}</p>
     <p class="transliteration" lang="ar-Latn">${esc(dua.translit)}</p>
     <p class="block-label">${t('wordLabel')}</p>
     <div class="dua-words">${words}</div>
@@ -145,7 +166,7 @@ function cardHTML(dua, index) {
         <p><b>${t('fullLabel')}:</b> ${meaning(selectedFull)}</p>
         <p><b lang="en">Full translation:</b> <span lang="en">${esc(dua.fullE)}</span></p>
       </div>
-    </div>
+    </div></div>
   </article>`;
 }
 function renderNamaz() {
@@ -157,6 +178,7 @@ function renderNamaz() {
       <button class="button button-secondary" type="button" data-next ${stepIndex === NAMAZ.length - 1 ? 'disabled' : ''}>${t('next')}</button></div>`;
   } else $('#namazList').innerHTML = NAMAZ.map(cardHTML).join('');
   updateProgress();
+  updateAudioControls();
 }
 function applyLanguage() {
   document.documentElement.lang = lang === 'urdu' ? 'ur' : 'ur-Latn';
@@ -169,6 +191,15 @@ function applyLanguage() {
 $('#namazList').addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.dataset.expand !== undefined) {
+    const index = Number(button.dataset.expand);
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    if (expanded) openSections.delete(index); else openSections.add(index);
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.querySelector('.collapse-mark').textContent = expanded ? '+' : '−';
+    document.getElementById(`dua-body-${index}`).hidden = expanded;
+    return;
+  }
   if (button.dataset.speakDua !== undefined) { speakArabic(NAMAZ[Number(button.dataset.speakDua)].arabic, button); return; }
   if (button.dataset.speakWord) {
     const [i,j] = button.dataset.speakWord.split(':').map(Number);
@@ -195,15 +226,42 @@ $('#namazList').addEventListener('click', event => {
   if (button.hasAttribute('data-prev')) { stepIndex--; renderNamaz(); $('#namazList article')?.focus(); return; }
   if (button.hasAttribute('data-next')) { stepIndex++; renderNamaz(); $('#namazList article')?.focus(); }
 });
+$('#jumpList').addEventListener('click', event => {
+  const button = event.target.closest('[data-jump]');
+  if (!button) return;
+  const index = Number(button.dataset.jump);
+  if (stepMode) { stepIndex = index; renderNamaz(); }
+  else {
+    openSections.add(index);
+    const card = document.getElementById(`dua-${index}`);
+    card.querySelector('[data-expand]').setAttribute('aria-expanded', 'true');
+    card.querySelector('.collapse-mark').textContent = '−';
+    document.getElementById(`dua-body-${index}`).hidden = false;
+  }
+  const card = document.getElementById(`dua-${index}`);
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+  card.focus({preventScroll:true});
+});
+const backToTop = $('#backToTop');
+const syncTopbarHeight = () => document.documentElement.style.setProperty('--topbar-height', `${$('.topbar').getBoundingClientRect().height}px`);
+syncTopbarHeight();
+if ('ResizeObserver' in window) new ResizeObserver(syncTopbarHeight).observe($('.topbar'));
+else window.addEventListener('resize', syncTopbarHeight);
+window.addEventListener('scroll', () => { backToTop.hidden = scrollY < 600; }, {passive:true});
+backToTop.addEventListener('click', () => { window.scrollTo({top:0,behavior:'smooth'}); $('#top').focus({preventScroll:true}); });
 $('#stepBtn').addEventListener('click', () => { stepMode = !stepMode; if (stepMode) stepIndex = Math.max(0, NAMAZ.findIndex((_,i) => !done.has(i))); syncToggle($('#stepBtn'), 'step', stepMode); renderNamaz(); });
 $('#hideBtn').addEventListener('click', () => { hideMeanings = !hideMeanings; document.body.classList.toggle('meaning-hidden', hideMeanings); syncToggle($('#hideBtn'), 'hide', hideMeanings); renderNamaz(); });
 $('#startBtn').addEventListener('click', () => { stepMode = true; stepIndex = Math.max(0, NAMAZ.findIndex((_,i) => !done.has(i))); syncToggle($('#stepBtn'), 'step', true); renderNamaz(); $('#namazList article')?.scrollIntoView({behavior:'smooth',block:'start'}); $('#namazList article')?.focus({preventScroll:true}); });
 $('#langUrdu').addEventListener('click', () => { lang = 'urdu'; store.set('lang', lang); applyLanguage(); });
 $('#langRoman').addEventListener('click', () => { lang = 'roman'; store.set('lang', lang); applyLanguage(); });
 $('#themeBtn').addEventListener('click', () => { document.body.classList.toggle('dark'); store.set('dark', document.body.classList.contains('dark')); syncTheme(); });
-$('#fontBtn').addEventListener('click', () => { fontScale = fontScale > 1 ? 1 : 1.25; store.set('fontScale', fontScale); document.documentElement.style.setProperty('--arabic-scale', fontScale); $('#fontBtn').textContent = fontScale > 1 ? 'A−' : 'A+'; $('#fontBtn').setAttribute('aria-label', fontScale > 1 ? 'Decrease Arabic text size' : 'Increase Arabic text size'); });
+$('#fontBtn').addEventListener('click', () => { fontStep = (fontStep + 1) % FONT_SCALES.length; store.set('fontScale', FONT_SCALES[fontStep]); syncFont(); });
 if (store.get('dark', false)) document.body.classList.add('dark');
-document.documentElement.style.setProperty('--arabic-scale', fontScale);
-$('#fontBtn').textContent = fontScale > 1 ? 'A−' : 'A+';
+syncFont();
 applyLanguage();
+detectArabicVoice();
+if ('speechSynthesis' in window) {
+  speechSynthesis.addEventListener('voiceschanged', detectArabicVoice);
+  setTimeout(detectArabicVoice, 1200);
+}
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js').catch(() => {});

@@ -11,12 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=namaz1">
+  <link rel="stylesheet" href="css/styles.css?v=namaz2">
 </head>
 <body>
   <a class="skip-link" href="#main">Seedha content par jayein / Skip to content</a>
-  <header class="site-header">
-    <div class="topbar">
+  <div class="topbar">
       <a class="brand" href="#top" aria-label="Samajh Kar Namaz home"><span class="brand-mark" aria-hidden="true">س</span><span>Samajh Kar Namaz <span class="brand-urdu" lang="ur" dir="rtl">سمجھ کر نماز</span></span></a>
       <div class="top-actions">
         <div class="language-switch" role="group" aria-label="Language / Zuban">
@@ -26,8 +25,9 @@
         <button id="fontBtn" class="icon-button" type="button" aria-label="Increase Arabic text size">A+</button>
         <button id="themeBtn" class="icon-button" type="button" aria-pressed="false"></button>
       </div>
-    </div>
-    <div class="hero" id="top">
+  </div>
+  <header class="site-header">
+    <div class="hero" id="top" tabindex="-1">
       <p class="eyebrow" id="heroKicker"></p>
       <h1 id="heroTitle"></h1>
       <p id="heroCopy"></p>
@@ -41,18 +41,22 @@
         <div class="progress-count" id="progressCount" aria-live="polite"></div>
       </div>
       <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Namaz sections completed" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><span id="progressBar"></span></div>
-      <div class="controls">
-        <button id="stepBtn" class="button button-secondary" type="button" aria-pressed="false"></button>
-        <button id="hideBtn" class="button button-secondary" type="button" aria-pressed="false"></button>
+      <div class="reader-toolbar">
+        <div class="controls">
+          <button id="stepBtn" class="button button-secondary" type="button" aria-pressed="false"></button>
+          <button id="hideBtn" class="button button-secondary" type="button" aria-pressed="false"></button>
+        </div>
+        <nav id="jumpList" class="jump-list" aria-label="Namaz sections"></nav>
       </div>
       <p class="speech-help" id="speechHelp"></p>
     </section>
     <div id="namazList"></div>
   </main>
   <footer class="site-footer"><p id="sourceNote"></p><p id="reviewNote"></p></footer>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="js/data.js"></script>
   <script src="js/urdu.js"></script>
-  <script src="js/app.js?v=namaz1"></script>
+  <script src="js/app.js?v=namaz2"></script>
 </body>
 </html>
