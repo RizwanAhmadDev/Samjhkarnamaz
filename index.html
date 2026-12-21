@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=namaz4">
+  <link rel="stylesheet" href="css/styles.css?v=namaz5">
 </head>
-<body>
+<body id="top" tabindex="-1">
   <a class="skip-link" href="#main">Seedha content par jayein / Skip to content</a>
   <div class="topbar">
       <a class="brand" href="#top" aria-label="Samajh Kar Namaz home"><span class="brand-mark" aria-hidden="true">س</span><span>Samajh Kar Namaz <span class="brand-urdu" lang="ur" dir="rtl">سمجھ کر نماز</span></span></a>
@@ -26,24 +26,11 @@
         <button id="themeBtn" class="icon-button" type="button" aria-pressed="false"></button>
       </div>
   </div>
-  <header class="site-header">
-    <div class="hero" id="top" tabindex="-1">
-      <div class="hero-copy">
-      <p class="eyebrow" id="heroKicker"></p>
-      <h1 id="heroTitle"></h1>
-      <p id="heroCopy"></p>
-      <button class="button button-gold" id="startBtn" type="button"></button>
-      </div>
-      <div class="hero-preview" aria-hidden="true">
-        <span id="heroArabic" class="arabic-font" lang="ar" dir="rtl"></span>
-        <span id="heroTranslation"></span>
-      </div>
-    </div>
-  </header>
+
   <main id="main" tabindex="-1">
     <section class="overview" aria-labelledby="sectionTitle">
       <div class="section-heading">
-        <div><p class="eyebrow" id="sectionKicker"></p><h2 id="sectionTitle"></h2><p id="sectionIntro"></p></div>
+        <h1 id="sectionTitle"></h1>
         <div class="progress-count" id="progressCount" aria-live="polite"></div>
       </div>
       <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Namaz sections completed" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><span id="progressBar"></span></div>
@@ -54,16 +41,16 @@
         </div>
         <nav id="jumpList" class="jump-list" aria-label="Namaz sections"></nav>
       </div>
-      <p class="speech-help" id="speechHelp"></p>
+
       <div id="completion" class="completion" hidden><p id="completionMessage" role="status"></p><button id="restartBtn" class="button button-secondary" type="button"></button></div>
     </section>
-    <div id="namazList"></div>
+    <section class="reader"><div id="namazList"></div><p class="speech-help" id="speechHelp"></p></section>
   </main>
   <footer class="site-footer"><p id="sourceNote"></p><p id="reviewNote"></p></footer>
   <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="js/data.js"></script>
   <script src="js/urdu.js"></script>
-  <script src="js/app.js?v=namaz4"></script>
+  <script src="js/app.js?v=namaz5"></script>
 </body>
 </html>
