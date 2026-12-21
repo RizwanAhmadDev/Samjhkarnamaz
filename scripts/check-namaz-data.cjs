@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');
 eval(fs.readFileSync(path.join(root,'js/data.js'),'utf8').replace('const NAMAZ','global.NAMAZ').replace('const WORDS','global.WORDS'));
 eval(fs.readFileSync(path.join(root,'js/urdu.js'),'utf8').replace('const WORDS_URDU','global.WORDS_URDU').replace('const NAMAZ_URDU','global.NAMAZ_URDU'));
-const norm=s=>s.replace(/[\u064B-\u065F\u0670۝،.]/g,'').replace(/\s+/g,' ').trim();
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED،.]/g,'').replace(/\s+/g,' ').trim();
 let fail=0;
 NAMAZ.forEach((d,i)=>{
   const full=norm(d.arabic).split(' ').filter(Boolean);

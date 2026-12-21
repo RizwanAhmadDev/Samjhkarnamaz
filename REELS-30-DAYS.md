@@ -22,7 +22,7 @@ Hook: "Namaz parhte hain, lekin samajhte kitna hain?" Script aur video tayyar ha
 | 10 | ۹۔ دو سجدوں کے درمیان / 9. Do sajdon ke darmiyan | Sunan Abi Dawud 850 |
 | 11 | ۱۰۔ تشہد (التحیات) / 10. Tashahhud (Attahiyat) | Sahih al-Bukhari 831 |
 | 12 | ۱۱۔ درودِ ابراہیمی / 11. Durood-e-Ibrahimi | Sahih al-Bukhari 3370 |
-| 13 | ۱۲۔ سلام سے پہلے کی دعا / 12. Salam se pehle ki dua | Sahih al-Bukhari 834 |
+| 13 | ۱۲۔ سلام سے پہلے کی دعا / 12. Salam se pehle ki dua | Quran 14:40-41 (Rabbi j'alni dua) |
 | 14 | ۱۳۔ سلام / 13. Salam | Sahih Muslim 582 |
 
 ## Day 15–27 — Wohi 13 hisse, doosri martaba gehrai se
