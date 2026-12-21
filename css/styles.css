@@ -50,7 +50,12 @@ main{width:min(100% - 1.5rem,960px);margin:auto;padding:1.2rem 0 3rem}
 .controls{display:flex;flex-wrap:wrap;gap:.55rem;margin:.7rem 0}
 .reader-toolbar{position:sticky;top:var(--topbar-height,72px);z-index:14;padding:.4rem .5rem;background:var(--page);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
 .reader-toolbar .controls{margin:.1rem 0 .4rem}
-.jump-list{display:flex;gap:.4rem;overflow-x:auto;padding:.15rem .05rem .35rem;scrollbar-width:thin;white-space:nowrap}
+.jump-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;padding:.15rem .05rem .35rem}
+.jump-list .jump-chip{min-width:0;padding:.25rem .15rem;white-space:normal;overflow-wrap:anywhere}
+#fontBtn{direction:ltr;unicode-bidi:isolate}
+@media(max-width:600px){.jump-title{display:none}.jump-list .jump-chip{font-size:.85rem}}
+.completion{margin:.8rem 0;padding:1rem;border:1px solid var(--green);border-radius:10px;background:var(--gold-soft);color:var(--green);text-align:center}
+.completion p{margin:0 0 .6rem;font-weight:700}
 .jump-chip{flex:none;min-height:40px;padding:.3rem .65rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--green);font-size:.8rem;font-weight:700}
 .jump-chip.is-complete{border-color:var(--green);background:var(--gold-soft)}
 .jump-chip[aria-current=step]{outline:2px solid var(--gold)}

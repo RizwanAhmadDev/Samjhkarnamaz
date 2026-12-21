@@ -61,8 +61,9 @@ function syncFont() {
   document.documentElement.style.setProperty('--meaning-scale', FONT_SCALES[fontStep]);
   const decrease = fontStep === FONT_SCALES.length - 1;
   $('#fontBtn').textContent = decrease ? 'A−' : 'A+';
-  $('#fontBtn').setAttribute('aria-label', decrease ? 'Reset text size' : 'Increase text size');
-  $('#fontBtn').title = decrease ? 'Reset text size' : 'Increase text size';
+  const label = lang === 'urdu' ? (decrease ? 'متن کا اصل سائز بحال کریں' : 'متن کا سائز بڑھائیں') : (decrease ? 'Reset text size' : 'Increase text size');
+  $('#fontBtn').setAttribute('aria-label', label);
+  $('#fontBtn').title = label;
 }
 function detectArabicVoice() {
   if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
@@ -123,12 +124,15 @@ function syncToggle(button, key, active) {
   button.setAttribute('aria-pressed', String(active));
 }
 function updateProgress() {
+  $('#completion').hidden = done.size !== NAMAZ.length;
+  $('#completionMessage').textContent = done.size === NAMAZ.length ? (lang === 'urdu' ? 'مبارک ہو! آپ نے نماز کے تمام ۱۳ حصے مکمل کر لیے۔' : 'Mubarak ho! Aap ne Namaz ke tamam 13 hisse mukammal kar liye.') : '';
+  $('#restartBtn').textContent = lang === 'urdu' ? 'دوبارہ شروع کریں' : 'Dobara shuru karein';
   $('#progressCount').textContent = t('progress')(done.size);
   $('#progressTrack').setAttribute('aria-valuenow', String(done.size));
   $('#progressBar').style.width = `${done.size / NAMAZ.length * 100}%`;
   $('#jumpList').innerHTML = NAMAZ.map((dua, index) => {
     const title = (lang === 'urdu' ? NAMAZ_URDU[index].title : dua.title).replace(/^[۰-۹٠-٩0-9]+[۔.]\s*/, '');
-    return `<button class="jump-chip ${done.has(index) ? 'is-complete' : ''}" type="button" data-jump="${index}" aria-label="${esc(dua.title)}${done.has(index) ? ', completed' : ''}" ${stepMode && stepIndex === index ? 'aria-current="step"' : ''}>${lang === 'urdu' ? urduDigits(index + 1) : index + 1}${lang === 'urdu' ? '۔' : '.'} ${esc(title)}${done.has(index) ? ' <span aria-hidden="true">✓</span>' : ''}</button>`;
+    return `<button class="jump-chip ${done.has(index) ? 'is-complete' : ''}" type="button" data-jump="${index}" aria-label="${esc(lang === 'urdu' ? NAMAZ_URDU[index].title : dua.title)}${done.has(index) ? (lang === 'urdu' ? '، ' + t('marked') : ', completed') : ''}" ${stepMode && stepIndex === index ? 'aria-current="step"' : ''}>${lang === 'urdu' ? urduDigits(index + 1) : index + 1}${lang === 'urdu' ? '۔' : '.'} <span class="jump-title">${esc(title)}</span>${done.has(index) ? ' <span aria-hidden="true">✓</span>' : ''}</button>`;
   }).join('');
 }
 function cardHTML(dua, index) {
@@ -136,7 +140,7 @@ function cardHTML(dua, index) {
   const title = lang === 'urdu' ? meaning(urdu.title) : esc(dua.title);
   const selectedFull = lang === 'urdu' ? urdu.full : dua.fullU;
   const expanded = stepMode || openSections.has(index);
-  const arabicLines = index === 4 ? dua.arabic.split('۝').map((line, number, lines) => `<span class="ayah-line">${esc(line.trim())}${number < lines.length - 1 ? ' ۝' : ''}</span>`).join('') : esc(dua.arabic);
+  const arabicLines = (index === 4 || index === 10) ? dua.arabic.split('۝').map((line, number, lines) => `<span class="ayah-line">${esc(line.trim())}${number < lines.length - 1 ? ' ۝' : ''}</span>`).join('') : esc(dua.arabic);
   const words = dua.words.map((word, number) => `
     <div class="dua-word" data-word-card="${index}:${number}">
       <div class="word-arabic arabic-font" lang="ar" dir="rtl">${esc(word[0])}</div>
@@ -181,6 +185,10 @@ function renderNamaz() {
   updateAudioControls();
 }
 function applyLanguage() {
+  syncFont();
+  $('#jumpList').setAttribute('aria-label', lang === 'urdu' ? 'نماز کے حصے' : 'Namaz sections');
+  $('#backToTop').setAttribute('aria-label', lang === 'urdu' ? 'صفحے کے شروع میں جائیں' : 'Back to top');
+  $('#progressTrack').setAttribute('aria-label', lang === 'urdu' ? 'نماز کے مکمل حصے' : 'Namaz sections completed');
   document.documentElement.lang = lang === 'urdu' ? 'ur' : 'ur-Latn';
   for (const key of ['heroKicker','heroTitle','heroCopy','sectionKicker','sectionTitle','sectionIntro','speechHelp','sourceNote','reviewNote']) $('#' + key).innerHTML = meaning(t(key === 'speechHelp' ? 'help' : key));
   $('#startBtn').textContent = t('start');
@@ -209,7 +217,7 @@ $('#namazList').addEventListener('click', event => {
   if (button.dataset.done !== undefined) {
     const index = Number(button.dataset.done);
     done.has(index) ? done.delete(index) : done.add(index);
-    store.set('namazDone', [...done]); renderNamaz(); return;
+    store.set('namazDone', [...done]); renderNamaz(); if (done.size === NAMAZ.length) $('#completion').scrollIntoView({block:'center'}); return;
   }
   if (button.dataset.reveal) {
     const card = button.closest('.dua-word'), expanded = button.getAttribute('aria-expanded') === 'true';
@@ -243,6 +251,11 @@ $('#jumpList').addEventListener('click', event => {
   card.focus({preventScroll:true});
 });
 const backToTop = $('#backToTop');
+$('#restartBtn').addEventListener('click', () => {
+  done.clear(); store.set('namazDone', []);
+  stepIndex = 0; openSections = new Set([0]);
+  renderNamaz(); $('#namazList article')?.focus();
+});
 const syncTopbarHeight = () => document.documentElement.style.setProperty('--topbar-height', `${$('.topbar').getBoundingClientRect().height}px`);
 syncTopbarHeight();
 if ('ResizeObserver' in window) new ResizeObserver(syncTopbarHeight).observe($('.topbar'));
