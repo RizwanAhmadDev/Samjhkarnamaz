@@ -1,11 +1,11 @@
-/* Samajh Kar Namaz redesign v8: manuscript reading room.
+/* Samajh Kar Namaz redesign v9: mushaf leaf, one arch niche.
    Deep green + gold identity, mihrab arch signature, flat surfaces.
    The Arabic text is the bright spot; chrome stays quiet. */
 :root{
   --green:#0b3d24;--green2:#14532d;--green3:#1b6b3c;
-  --gold:#a8841c;--gold2:#e6c65c;--goldSoft:#f3e9c8;
-  --bg:#f6f1e3;--card:#fffdf6;--card2:#faf5e6;--ink:#1c2a20;--muted:#44564a;
-  --line:#ddd0ab;--radius:12px;
+  --gold:#7d5f0e;--gold2:#e6c65c;--goldSoft:#e7e3c8;
+  --bg:#e9ede0;--card:#fbfcf6;--card2:#f1f3e8;--ink:#16241a;--muted:#3e5042;
+  --line:#bfc9ae;--radius:8px;--arch:999px 999px 8px 8px;--archBadge:999px 999px 4px 4px;
   --arabicScale:1;--meanScale:1;
   --serif:Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -24,7 +24,7 @@ body{margin:0;width:100%;max-width:100%;position:relative;overflow-x:hidden;over
   clip-path:inset(50%);white-space:nowrap;background:var(--green);color:#fff;z-index:200}
 .skip:focus{width:auto;height:auto;padding:.6rem 1rem;clip-path:none;overflow:visible;white-space:normal}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:var(--radius)}
 svg.ic{width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.22em}
 
 /* Sticky topbar: flat green, one gold rule under it */
@@ -36,42 +36,36 @@ svg.ic{width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.22em}
 .brandMark svg{width:26px;height:26px}
 .brandText .urdu{color:var(--gold2);font-weight:700}
 .toolbar{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
-.langSwitch{display:flex;border:1px solid rgba(230,198,92,.55);border-radius:10px;padding:3px}
-.langSwitch button{border:0;background:transparent;color:#e9e2c8;padding:.4rem .8rem;border-radius:7px;
+.langSwitch{display:flex;border:1px solid rgba(230,198,92,.55);border-radius:8px;padding:3px}
+.langSwitch button{border:0;background:transparent;color:#e9e2c8;padding:.4rem .8rem;border-radius:var(--radius);
   font-weight:600;font-size:.9rem;min-height:44px}
 .langSwitch button[aria-pressed="true"]{background:var(--gold2);color:#23300f}
 #fontBtn,#themeBtn{border:1px solid rgba(230,198,92,.55);background:transparent;color:#f3ecd7;
-  border-radius:10px;padding:.45rem .85rem;font-weight:700;min-height:44px;
+  border-radius:var(--radius);padding:.45rem .85rem;font-weight:700;min-height:44px;
   display:inline-flex;align-items:center;gap:.4rem}
 #themeBtn:hover,#fontBtn:hover{background:rgba(230,198,92,.16)}
 #fontBtn bdi{unicode-bidi:isolate}
 
 /* Hero: the arch is the signature, the Bismillah is the bright spot */
 header{width:100%;max-width:100%;position:relative;overflow:hidden;text-align:center;color:#f6efdb;
-  background:var(--green);padding:2.4rem 1rem 3rem}
-#bgCanvas{position:absolute;inset:0;width:100%;height:100%;max-width:100%;display:block}
-.arch{position:absolute;left:0;right:0;margin-inline:auto;top:22px;width:min(560px,88vw);max-width:100%;
+  background:var(--green);padding:3rem 1rem 3.4rem}
+.arch{position:absolute;left:0;right:0;margin-inline:auto;top:14px;width:min(640px,92vw);max-width:100%;
   height:calc(100% - 6px);border:1.5px solid rgba(230,198,92,.6);border-bottom:0;
-  border-radius:280px 280px 0 0;pointer-events:none}
+  border-radius:999px 999px 0 0;pointer-events:none}
 .arch::after{content:"";position:absolute;inset:10px;border:1px solid rgba(230,198,92,.32);
-  border-bottom:0;border-radius:262px 262px 0 0}
+  border-bottom:0;border-radius:999px 999px 0 0}
 .heroInner{position:relative;width:100%;max-width:720px;margin-inline:auto;padding:1.1rem .5rem 0}
-.bismillah{font-size:calc(2.1rem * var(--arabicScale));color:var(--gold2);line-height:1.9}
-h1{margin:.35rem 0 .3rem;font-family:var(--serif);font-weight:700;
+.bismillah{font-size:calc(2.6rem * var(--arabicScale));color:var(--gold2);line-height:1.9}
+h1{margin:.35rem 0 .3rem;font-family:var(--sans);font-weight:800;letter-spacing:-.02em;
   font-size:clamp(1.9rem,5.4vw,2.9rem);line-height:1.25}
-.urduTitle{font-family:"Noto Nastaliq Urdu",serif;color:var(--gold2);font-size:.82em;line-height:2}
+.urduTitle{font-family:"Noto Nastaliq Urdu",serif;color:inherit;font-size:.82em;line-height:2}
 #tagline{margin:.5rem auto 0;max-width:620px;color:#e9e0c2;font-size:1.02rem;line-height:1.75}
-.heroMeta{max-width:100%;display:flex;align-items:center;justify-content:center;gap:.8rem;
-  margin-top:1.3rem;color:var(--gold2);font-size:.92rem;flex-wrap:wrap}
-.heroLine{height:1px;width:48px;background:rgba(230,198,92,.55)}
 
 main{width:100%;max-width:940px;margin-inline:auto;padding:1.4rem 1rem 2.5rem}
 
 /* Daily dua: flat green panel, same arch language inside */
-.daily{position:relative;text-align:center;border-radius:var(--radius);padding:1.5rem 1.2rem 1.35rem;
+.daily{position:relative;text-align:center;border-radius:var(--arch);padding:2.2rem 1.2rem 1.35rem;
   color:#f6efdb;background:var(--green);border:1px solid var(--gold)}
-.daily::before{content:"";position:absolute;inset:7px;border:1px solid rgba(230,198,92,.35);
-  border-radius:8px;pointer-events:none}
 .daily .label{font-size:.95rem;font-weight:700;color:var(--gold2)}
 .daily .a{font-size:calc(2.05rem * var(--arabicScale));line-height:2;margin:.35rem auto;max-width:680px}
 .daily .m{font-weight:700;font-size:1.05rem}
@@ -80,7 +74,7 @@ main{width:100%;max-width:940px;margin-inline:auto;padding:1.4rem 1rem 2.5rem}
 .streak{margin-top:.8rem;color:#e9e0c2;font-size:.95rem}
 
 /* Buttons: one shape, colour change on hover, press is instant */
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius);
   padding:.55rem 1.1rem;font-weight:700;min-height:44px;
   display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
   transition:background-color .15s ease,border-color .15s ease,color .15s ease}
@@ -99,11 +93,11 @@ main{width:100%;max-width:940px;margin-inline:auto;padding:1.4rem 1rem 2.5rem}
 .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin:1.6rem 0 .4rem}
 .howStep{display:flex;gap:.8rem;border-top:2px solid var(--gold);padding-top:.8rem}
 .howNum{flex:0 0 auto;width:34px;height:44px;display:grid;place-items:center;font-weight:800;color:#23300f;
-  background:var(--gold2);border-radius:17px 17px 4px 4px}
-.howStep b{display:block;margin-bottom:.2rem;font-family:var(--serif);font-size:1.05rem}
+  background:var(--gold2);border-radius:var(--archBadge)}
+.howStep b{display:block;margin-bottom:.2rem;font-family:var(--sans);font-weight:800;font-size:1.05rem}
 .howStep p{margin:0;color:var(--muted);font-size:.95rem}
 
-h2{font-family:var(--serif);font-size:clamp(1.55rem,4vw,2.1rem);margin:1.8rem 0 .3rem;color:var(--green2)}
+h2{font-family:var(--sans);font-weight:800;letter-spacing:-.015em;font-size:clamp(1.55rem,4vw,2.1rem);margin:1.8rem 0 .3rem;color:var(--green2)}
 body.dark h2{color:var(--gold2)}
 .sub{color:var(--muted);max-width:720px;margin:.2rem 0 0;line-height:1.75}
 
@@ -114,18 +108,18 @@ body.dark h2{color:var(--gold2)}
 .progressTop p{margin:0;font-weight:700}
 .progressPct{font-weight:800;color:var(--green2);font-size:1.15rem;font-variant-numeric:tabular-nums}
 body.dark .progressPct{color:var(--gold2)}
-.progressWrap{height:10px;border-radius:5px;background:var(--goldSoft);overflow:hidden;margin-top:.55rem;
+.progressWrap{height:10px;border-radius:var(--radius);background:var(--goldSoft);overflow:hidden;margin-top:.55rem;
   border:1px solid var(--line)}
-.progressBar{height:100%;width:100%;border-radius:5px;background:var(--green3);
+.progressBar{height:100%;width:100%;border-radius:var(--radius);background:var(--green3);
   transform:scaleX(0);transform-origin:left center;transition:transform .5s ease}
 html[dir="rtl"] .progressBar{transform-origin:right center}
 .celebrate{margin-top:.9rem;text-align:center;font-weight:700;color:var(--green2);
-  background:var(--goldSoft);border:1px solid var(--gold);border-radius:10px;padding:.9rem;line-height:1.9}
+  background:var(--goldSoft);border:1px solid var(--gold);border-radius:var(--radius);padding:.9rem;line-height:1.9}
 body.dark .celebrate{color:var(--gold2)}
 
 /* Jump chips, wrapped */
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;
   padding:.45rem .95rem;font-weight:600;font-size:.92rem;min-height:44px;
   display:inline-flex;align-items:center;gap:.35rem;
   transition:background-color .15s ease,border-color .15s ease,color .15s ease}
@@ -134,32 +128,32 @@ body.dark .celebrate{color:var(--gold2)}
 .chip .tick{color:var(--gold2);font-weight:800}
 
 .controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
-.audioNote{background:var(--goldSoft);border:1px solid var(--gold);border-radius:10px;
+.audioNote{background:var(--goldSoft);border:1px solid var(--gold);border-radius:var(--radius);
   padding:.7rem 1rem;font-size:.95rem;margin:.4rem 0 1rem;line-height:1.8}
 
 /* Dua sections: a manuscript page each. Gold rule, arch number, quiet body. */
-.dua{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);
-  border-radius:var(--radius);margin:1rem 0;overflow:hidden;scroll-margin-top:84px}
-.dua.completed{border-color:var(--gold);border-top-color:var(--green3)}
-.duaHead{display:flex;align-items:center;gap:.85rem;padding:.85rem 1.1rem;cursor:pointer;
+.dua{background:transparent;border-top:3px solid var(--green2);box-shadow:inset 0 1px 0 var(--gold);
+  margin:1.6rem 0;overflow:hidden;scroll-margin-top:84px}
+.dua.completed{border-top-color:var(--gold)}
+.duaHead{display:flex;align-items:center;gap:.85rem;padding:.95rem .2rem;cursor:pointer;
   background:transparent;border:0;border-bottom:1px solid transparent;width:100%;
   text-align:start;color:var(--ink);min-height:64px}
 .dua.open .duaHead{border-bottom-color:var(--line)}
 .duaHead:hover{background:var(--card2)}
 .duaNum{flex:0 0 auto;width:38px;height:48px;display:grid;place-items:center;font-weight:800;color:#23300f;
-  background:var(--gold2);border-radius:19px 19px 4px 4px;font-variant-numeric:tabular-nums}
+  background:var(--gold2);border-radius:var(--archBadge);font-variant-numeric:tabular-nums}
 .dua.completed .duaNum{background:var(--green2);color:#fff}
-.duaHead h3{margin:0;font-family:var(--serif);font-size:1.22rem;flex:1;line-height:1.5}
+.duaHead h3{margin:0;font-family:var(--sans);font-weight:800;letter-spacing:-.01em;font-size:1.22rem;flex:1;line-height:1.5}
 .duaHead .ref{color:var(--muted);font-size:.88rem;font-weight:600;white-space:nowrap}
 .chev{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
   border:1px solid var(--line);color:var(--gold);transition:transform .25s ease}
 .chev svg{width:18px;height:18px}
 .dua.open .chev{transform:rotate(180deg)}
-.duaBody{display:none;padding:1.15rem}
+.duaBody{display:none;padding:1.15rem .2rem}
 .dua.open .duaBody{display:block}
 .duaActions{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}
 .actBtn,.doneBtn{border:1px solid var(--line);background:var(--card2);color:var(--ink);
-  border-radius:10px;padding:.5rem 1rem;font-weight:700;min-height:44px;
+  border-radius:var(--radius);padding:.5rem 1rem;font-weight:700;min-height:44px;
   display:inline-flex;align-items:center;gap:.45rem;
   transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 .actBtn:hover:not(:disabled),.doneBtn:hover{border-color:var(--gold)}
@@ -177,8 +171,8 @@ body.dark .celebrate{color:var(--gold2)}
 .words{display:flex;flex-wrap:wrap;justify-content:center;direction:rtl;gap:.65rem;margin:1.15rem 0}
 .word{position:relative;direction:ltr;flex:1 1 150px;max-width:min(212px,100%);min-height:170px;
   display:flex;flex-direction:column;align-items:center;text-align:center;gap:.15rem;
-  background:var(--card2);border:1px solid var(--line);border-radius:10px;
-  padding:1rem .7rem .85rem;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--arch);
+  padding:1.5rem .7rem .85rem;cursor:pointer;
   transition:border-color .15s ease,background-color .15s ease}
 .word:hover{border-color:var(--gold)}
 .word.active{border-color:var(--gold);outline:2px solid var(--goldSoft);outline-offset:0}
@@ -221,7 +215,7 @@ body.dark .footerBrand{color:var(--gold2)}
 #backTop svg{width:22px;height:22px}
 #backTop.show{opacity:1;pointer-events:auto;transform:none}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:70;
-  background:var(--green);color:#f6efdb;border:1px solid var(--gold);border-radius:10px;
+  background:var(--green);color:#f6efdb;border:1px solid var(--gold);border-radius:var(--radius);
   padding:.7rem 1.3rem;font-weight:600;opacity:0;pointer-events:none;
   transition:opacity .3s ease,transform .3s ease;
   max-width:min(92vw,560px);text-align:center;line-height:1.8}

@@ -313,19 +313,3 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js?v=8-redesign').catch(()=>{});
 }
 
-/* ---------- Header: static gold stars, drawn once ---------- */
-(function(){
-  const c=$('#bgCanvas');if(!c)return;
-  const ctx=c.getContext('2d');
-  function draw(){
-    const W=c.width=c.offsetWidth,H=c.height=c.offsetHeight;
-    ctx.clearRect(0,0,W,H);
-    let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
-    const n=Math.min(80,Math.floor(W/16));
-    for(let i=0;i<n;i++){
-      ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,rnd()*1.7+.5,0,7);
-      ctx.fillStyle=`rgba(253,230,138,${.18+rnd()*.5})`;ctx.fill();
-    }
-  }
-  draw();addEventListener('resize',draw);
-})();
