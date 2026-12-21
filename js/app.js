@@ -303,7 +303,7 @@ $('#langRoman').onclick=()=>{lang='roman';store.set('lang',lang);applyLang();};
 /* ---------- Init ---------- */
 applyLang();detectVoice();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.register('sw.js?v=7.1').catch(()=>{});
 }
 
 /* ---------- Animated header (sunehri zarre) ---------- */

@@ -12,20 +12,21 @@ body.dark{
   --goldSoft:#3a2f10;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
+html{scroll-behavior:smooth;width:100%;overflow-x:hidden;overflow-x:clip}
+body{margin:0;width:100%;max-width:100%;position:relative;overflow-x:hidden;overflow-x:clip;background:var(--bg);color:var(--ink);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;
   background-image:radial-gradient(rgba(201,162,39,.07) 1px,transparent 1.4px);
   background-size:26px 26px;}
 .urdu{font-family:"Noto Nastaliq Urdu",serif;line-height:2}
 [lang="ar"]{font-family:Amiri,serif}
-.skip{position:absolute;left:-999px;top:0;background:var(--green);color:#fff;padding:.6rem 1rem;z-index:99;border-radius:0 0 12px 0}
-.skip:focus{left:0}
+.skip{position:fixed;top:0;inset-inline-start:0;width:1px;height:1px;padding:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;background:var(--green);color:#fff;z-index:200;border-radius:0 0 12px 0}
+.skip:focus{width:auto;height:auto;padding:.6rem 1rem;clip-path:none;overflow:visible;white-space:normal}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px;border-radius:8px}
 
 /* ---------- Sticky topbar ---------- */
-.topbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
+.topbar{width:100%;max-width:100%;position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;
   justify-content:space-between;padding:.55rem 1rem;
   background:linear-gradient(180deg,rgba(11,61,36,.97),rgba(11,61,36,.93));
   color:#f3ecd7;box-shadow:0 4px 18px rgba(0,0,0,.25);backdrop-filter:blur(6px)}
@@ -41,27 +42,27 @@ button{font:inherit;cursor:pointer}
 #fontBtn bdi{unicode-bidi:isolate}
 
 /* ---------- Hero with mihrab arch ---------- */
-header{position:relative;overflow:hidden;text-align:center;color:#f6efdb;
+header{width:100%;max-width:100%;position:relative;overflow:hidden;text-align:center;color:#f6efdb;
   background:
     radial-gradient(900px 420px at 50% -120px,rgba(230,198,92,.28),transparent 60%),
     linear-gradient(180deg,#0e4a2b,var(--green) 70%,#082e1a);
   padding:2.6rem 1rem 3.2rem}
-#bgCanvas{position:absolute;inset:0;width:100%;height:100%}
-.arch{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:min(560px,88vw);height:calc(100% - 10px);
+#bgCanvas{position:absolute;inset:0;width:100%;height:100%;max-width:100%;display:block}
+.arch{position:absolute;left:0;right:0;margin-inline:auto;top:26px;width:min(560px,88vw);max-width:100%;height:calc(100% - 10px);
   border:2px solid rgba(230,198,92,.55);border-bottom:0;
   border-radius:280px 280px 0 0;pointer-events:none;
   box-shadow:inset 0 0 0 10px rgba(11,61,36,.35),inset 0 0 60px rgba(230,198,92,.12)}
 .arch::after{content:"";position:absolute;inset:12px;border:1px solid rgba(230,198,92,.35);border-bottom:0;border-radius:260px 260px 0 0}
-.heroInner{position:relative;max-width:760px;margin:0 auto;padding:1.2rem .5rem 0}
+.heroInner{position:relative;width:100%;max-width:760px;margin-inline:auto;padding:1.2rem .5rem 0}
 .bismillah{font-size:calc(2rem * var(--arabicScale));color:var(--gold2);line-height:1.9;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 h1{margin:.4rem 0 .3rem;font-size:clamp(1.9rem,5.4vw,3rem);letter-spacing:.2px}
 .urduTitle{font-family:"Noto Nastaliq Urdu",serif;color:var(--gold2);font-size:.82em}
 #tagline{margin:.5rem auto 0;max-width:640px;color:#e7dfc4;font-size:1.02rem}
-.heroMeta{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.4rem;color:var(--gold2);
+.heroMeta{max-width:100%;display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.4rem;color:var(--gold2);
   font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
 .heroLine{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
 
-main{max-width:980px;margin:0 auto;padding:1.2rem 1rem 2.5rem}
+main{width:100%;max-width:980px;margin-inline:auto;padding:1.2rem 1rem 2.5rem}
 
 /* ---------- Daily card ---------- */
 .daily{position:relative;text-align:center;border-radius:var(--radius);padding:1.5rem 1.2rem 1.3rem;color:#f6efdb;
@@ -165,7 +166,7 @@ body.dark .celebrate{color:var(--gold2)}
 
 /* ---------- Word cards: uniform grid, centered last row ---------- */
 .words{display:flex;flex-wrap:wrap;justify-content:center;direction:rtl;gap:.7rem;margin:1.1rem 0}
-.word{position:relative;direction:ltr;flex:1 1 150px;max-width:215px;min-height:168px;
+.word{position:relative;direction:ltr;flex:1 1 150px;max-width:min(215px,100%);min-height:168px;
   display:flex;flex-direction:column;align-items:center;text-align:center;gap:.15rem;
   background:var(--card2);border:1px solid var(--line);border-radius:16px;
   padding:1rem .7rem .85rem;cursor:pointer;
@@ -198,7 +199,7 @@ body.dark .stepDots{color:var(--gold2)}
 .stepNav .btn{flex:1}
 
 /* ---------- Footer / toast / back-to-top ---------- */
-footer{max-width:980px;margin:0 auto;padding:2rem 1rem 3rem;text-align:center;color:var(--muted)}
+footer{width:100%;max-width:980px;margin-inline:auto;padding:2rem 1rem 3rem;text-align:center;color:var(--muted)}
 .footerArch{color:var(--gold);font-size:1.4rem;margin-bottom:.6rem}
 .footerBrand{font-weight:700;color:var(--green2)}
 body.dark .footerBrand{color:var(--gold2)}
