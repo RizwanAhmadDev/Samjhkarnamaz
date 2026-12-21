@@ -18,7 +18,7 @@ const urNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const num=n=>lang==='urdu'?urNum(n):String(n);
 
 const T={
-  tagline:{urdu:"نماز کی دعاؤں کا لفظ بہ لفظ ترجمہ, تکبیر سے سلام تک۔ تاکہ نماز صرف پڑھی نہ جائے، سمجھی بھی جائے۔ · Word-by-word meaning of the prayer, with English.",
+  tagline:{urdu:"نماز کی دعاؤں کا لفظ بہ لفظ ترجمہ، تکبیر سے سلام تک۔ تاکہ نماز صرف پڑھی نہ جائے، سمجھی بھی جائے۔",
            roman:"Namaz ki duaaon ka lafz-ba-lafz tarjama, Takbeer se Salam tak. Taake namaz sirf parhi na jaye, samjhi bhi jaye."},
   dailyLabel:{urdu:"آج کی دعا",roman:"Aaj ki dua"},
   continueBtn:{urdu:"سیکھنا جاری رکھیں",roman:"Seekhna jaari rakhein"},
@@ -191,11 +191,13 @@ function duaHTML(d,i){
   </div>
   <div class="arabic" lang="ar" dir="rtl">${arabicHTML(d)}</div>
   <div class="translit" dir="ltr">${esc(d.translit)}</div>
-  <div class="words">${d.words.map((w,j)=>`<div class="word" tabindex="0" role="button" aria-label="${esc(w[1])}">
+  <div class="words">${d.words.map((w,j)=>`<div class="word">
     <button class="speakBtn" data-speak-word="${i}:${j}" type="button" aria-label="${lang==='urdu'?'سنیں':'Sunein'}: ${esc(w[1])}">${ICON.speaker}</button>
-    <div class="a" lang="ar" dir="rtl">${esc(w[0])}</div><div class="r" dir="ltr">${esc(w[1])}</div>
-    <div class="u ${lang==='urdu'?'urdu':''}" ${lang==='urdu'?'lang="ur" dir="rtl"':''}>${esc(lang==='urdu'?u.words[j]:w[2])}</div>
-    <div class="e" lang="en" dir="ltr">${esc(w[3])}</div></div>`).join('')}</div>
+    <button class="wordMain" type="button" aria-expanded="${!document.body.classList.contains('hideMeanings')}"
+      aria-label="${esc(w[1])}${lang==='urdu'?'، معنی دیکھیں یا چھپائیں':', maani dekhein ya chhupayein'}">
+    <span class="a" lang="ar" dir="rtl">${esc(w[0])}</span><span class="r" dir="ltr">${esc(w[1])}</span>
+    <span class="u ${lang==='urdu'?'urdu':''}" ${lang==='urdu'?'lang="ur" dir="rtl"':''}>${esc(lang==='urdu'?u.words[j]:w[2])}</span>
+    <span class="e" lang="en" dir="ltr">${esc(w[3])}</span></button></div>`).join('')}</div>
   <div class="full"><span class="meaningPart"><b>${meaningHTML(t('fullT'))}</b> ${meaningHTML(full)}<br>
   <b>Full translation:</b> <span lang="en" dir="ltr">${esc(d.fullE)}</span></span></div>
   </div></section>`;
@@ -265,14 +267,16 @@ function renderNamaz(){
     btn.onclick=e=>{e.stopPropagation();const [i,j]=btn.dataset.speakWord.split(':').map(Number);
       speakArabic(NAMAZ[i].words[j][0],btn);};
   });
-  document.querySelectorAll('.word').forEach(chip=>{
-    const toggle=()=>{
-      if(document.body.classList.contains('hideMeanings'))chip.classList.toggle('revealed');
-      document.querySelectorAll('.word.active').forEach(c=>{if(c!==chip)c.classList.remove('active');});
-      chip.classList.toggle('active');
+  document.querySelectorAll('.word').forEach(card=>{
+    const main=card.querySelector('.wordMain');
+    main.onclick=()=>{
+      if(document.body.classList.contains('hideMeanings')){
+        card.classList.toggle('revealed');
+        main.setAttribute('aria-expanded',card.classList.contains('revealed'));
+      }
+      document.querySelectorAll('.word.active').forEach(c=>{if(c!==card)c.classList.remove('active');});
+      card.classList.toggle('active');
     };
-    chip.onclick=toggle;
-    chip.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
   });
   applyAudioState();
 }
@@ -282,8 +286,11 @@ function syncToggle(btn,key,on){
 }
 $('#stepBtn').onclick=function(){stepMode=!stepMode;syncToggle(this,'step',stepMode);renderNamaz();};
 $('#hideBtn').onclick=function(){
-  document.body.classList.toggle('hideMeanings');
-  syncToggle(this,'hide',document.body.classList.contains('hideMeanings'));
+  const on=document.body.classList.toggle('hideMeanings');
+  // P3: mode on/off dono par purani revealed state saaf, warna card ulta chhupa rehta hai
+  document.querySelectorAll('.word.revealed').forEach(c=>c.classList.remove('revealed'));
+  document.querySelectorAll('.wordMain').forEach(b=>b.setAttribute('aria-expanded',!on));
+  syncToggle(this,'hide',on);
 };
 
 /* ---------- Back to top ---------- */
@@ -297,7 +304,8 @@ function applyLang(){
   document.documentElement.dir=lang==='urdu'?'rtl':'ltr';
   $('#langUrdu').setAttribute('aria-pressed',lang==='urdu');
   $('#langRoman').setAttribute('aria-pressed',lang==='roman');
-  $('#tagline').innerHTML=meaningHTML(t('tagline'));
+  $('#tagline').innerHTML=meaningHTML(t('tagline'))+(lang==='urdu'
+    ?' <bdi class="taglineEn" lang="en" dir="ltr">Word-by-word meaning of the prayer, with English.</bdi>':'');
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=meaningHTML(t(el.dataset.i18n));});
   syncToggle($('#stepBtn'),'step',stepMode);
   syncToggle($('#hideBtn'),'hide',document.body.classList.contains('hideMeanings'));
@@ -310,6 +318,6 @@ $('#langRoman').onclick=()=>{lang='roman';store.set('lang',lang);applyLang();};
 /* ---------- Init ---------- */
 applyLang();detectVoice();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('sw.js?v=8-redesign').catch(()=>{});
+  navigator.serviceWorker.register('sw.js?v=10-redesign').catch(()=>{});
 }
 
