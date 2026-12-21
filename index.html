@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Samajh Kar Namaz — سمجھ کر نماز | Namaz Lafz-ba-Lafz</title>
 <meta name="description" content="Namaz ki duaaon ka lafz-ba-lafz tarjama (Urdu, Roman Urdu aur English) — Takbeer se Salam tak, asaan step-by-step tareeqay se samjhein.">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#0b3d24">
 <meta property="og:title" content="Samajh Kar Namaz — سمجھ کر نماز">
 <meta property="og:description" content="Namaz sirf parhi na jaye, samjhi bhi jaye. Takbeer se Salam tak lafz-ba-lafz tarjama.">
 <meta property="og:type" content="website">
@@ -20,30 +20,35 @@
 <body>
 <a class="skip" href="#main">Seedha content par jayein / Skip to content</a>
 
-<header>
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="topbar">
+  <a class="brand" href="#top" aria-label="Samajh Kar Namaz — home">
+    <span class="brandMark" aria-hidden="true">🕌</span>
+    <span class="brandText">Samajh Kar Namaz <span class="urdu" lang="ur" dir="rtl">سمجھ کر نماز</span></span>
+  </a>
   <div class="toolbar">
     <div class="langSwitch" role="group" aria-label="Language / Zuban">
       <button id="langUrdu" type="button" aria-pressed="true">English + اردو</button>
       <button id="langRoman" type="button" aria-pressed="false">English + Roman Urdu</button>
     </div>
-    <div class="toolbarRight">
-      <button id="fontBtn" type="button" aria-label="Arabic font bara/chhota karein">A+</button>
-      <button id="themeBtn" type="button" aria-pressed="false">🌙 Dark</button>
-    </div>
+    <button id="fontBtn" type="button" dir="ltr"><bdi>A+</bdi></button>
+    <button id="themeBtn" type="button" aria-pressed="false">🌙 Dark</button>
   </div>
-  <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-  <h1>Samajh Kar Namaz <span class="urduTitle" lang="ur" dir="rtl">سمجھ کر نماز</span></h1>
-  <p id="tagline"></p>
-</header>
+</div>
 
-<nav role="tablist" aria-label="Sections">
-  <button data-tab="namaz" class="on" type="button" role="tab" aria-selected="true">🕌 <span data-i18n="tabNamaz"></span></button>
-</nav>
+<header id="top">
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="arch" aria-hidden="true"></div>
+  <div class="heroInner">
+    <div class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h1>Samajh Kar Namaz <span class="urduTitle" lang="ur" dir="rtl">سمجھ کر نماز</span></h1>
+    <p id="tagline"></p>
+    <div class="heroMeta" aria-hidden="true"><span>✦</span><span class="heroLine"></span><span>Takbeer · Sana · Fatiha · Ruku · Sajdah · Tashahhud · Salam</span><span class="heroLine"></span><span>✦</span></div>
+  </div>
+</header>
 
 <main id="main">
 
-<div class="daily" aria-label="Aaj ka lafz">
+<div class="daily" aria-label="Aaj ki dua">
   <div class="label" data-i18n="dailyLabel"></div>
   <div class="a" id="dailyArabic" lang="ar" dir="rtl">—</div>
   <div class="m" id="dailyMeaning">—</div>
@@ -61,23 +66,31 @@
   <div class="howStep"><span class="howNum">3</span><div><b data-i18n="how3T"></b><p data-i18n="how3"></p></div></div>
 </div>
 
-<section class="tabPage on" id="tab-namaz" role="tabpanel">
+<section class="tabPage on" id="tab-namaz">
   <h2 data-i18n="namazH"></h2>
   <p class="sub" data-i18n="namazSub"></p>
-  <div class="progressCard"><p><b id="namazProgress"></b></p>
-    <div class="progressWrap"><div class="progressBar" id="namazBar"></div></div></div>
+  <div class="progressCard">
+    <div class="progressTop"><p><b id="namazProgress"></b></p><span class="progressPct" id="namazPct"></span></div>
+    <div class="progressWrap" role="progressbar" id="namazWrap" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><div class="progressBar" id="namazBar"></div></div>
+    <div class="celebrate" id="celebrate" hidden></div>
+  </div>
+  <nav class="chips" id="jumpChips" aria-label="Namaz sections"></nav>
   <div class="controls">
     <button class="btn" id="stepBtn" type="button" aria-pressed="false"></button>
     <button class="btn" id="hideBtn" type="button" aria-pressed="false"></button>
   </div>
+  <p class="audioNote" id="audioNote" hidden></p>
   <div id="namazList"></div>
 </section>
 
 </main>
 <footer>
-  <p><b>Sources:</b> Namaz ki duaaon ke references har dua ke saath diye gaye hain.</p>
-  <p>Ye ek volunteer (sadaqah jariyah) koshish hai. Koi ghalti nazar aaye to zaroor batayein — islaah kar di jayegi, In Sha Allah.</p>
+  <div class="footerArch" aria-hidden="true">✦</div>
+  <p><b>Sources / حوالے:</b> Har dua ke saath us ka reference diya gaya hai — Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud aur Quran.</p>
+  <p>Ye ek volunteer (sadaqah jariyah) koshish hai. Tarjama maujooda mustanad maani par mabni hai; aalim (scholar) review abhi baaki hai. Koi ghalti nazar aaye to zaroor batayein — islaah kar di jayegi, In Sha Allah.</p>
+  <p class="footerBrand">Samajh Kar Namaz · <span class="urdu" lang="ur" dir="rtl">سمجھ کر نماز</span> — namaz sirf parhi na jaye, samjhi bhi jaye۔</p>
 </footer>
+<button id="backTop" type="button" aria-label="Back to top / Oopar jayein">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/data.js"></script>
 <script src="js/urdu.js"></script>
