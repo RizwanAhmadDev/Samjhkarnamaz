@@ -68,3 +68,9 @@ Vercel se repo connected hoga — `main` par push = website auto-update. Deploy 
 - Masnoon duaaon ka section (Hisnul Muslim, reference ke saath)
 - Audio talaffuz har lafz ke saath
 - PWA (offline + home screen install)
+
+
+# Token Rules
+- Never dump entire files; use targeted search (`rg`) and read only relevant line ranges.
+- Cap terminal output: pipe noisy commands through `| tail -c 4000`.
+- Keep replies concise; output code diffs without long explanations.
