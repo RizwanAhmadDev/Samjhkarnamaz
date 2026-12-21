@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=namaz3">
+  <link rel="stylesheet" href="css/styles.css?v=namaz4">
 </head>
 <body>
   <a class="skip-link" href="#main">Seedha content par jayein / Skip to content</a>
@@ -28,10 +28,16 @@
   </div>
   <header class="site-header">
     <div class="hero" id="top" tabindex="-1">
+      <div class="hero-copy">
       <p class="eyebrow" id="heroKicker"></p>
       <h1 id="heroTitle"></h1>
       <p id="heroCopy"></p>
       <button class="button button-gold" id="startBtn" type="button"></button>
+      </div>
+      <div class="hero-preview" aria-hidden="true">
+        <span id="heroArabic" class="arabic-font" lang="ar" dir="rtl"></span>
+        <span id="heroTranslation"></span>
+      </div>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -58,6 +64,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="js/data.js"></script>
   <script src="js/urdu.js"></script>
-  <script src="js/app.js?v=namaz3"></script>
+  <script src="js/app.js?v=namaz4"></script>
 </body>
 </html>

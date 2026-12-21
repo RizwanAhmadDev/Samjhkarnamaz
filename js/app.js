@@ -132,7 +132,7 @@ function updateProgress() {
   $('#progressBar').style.width = `${done.size / NAMAZ.length * 100}%`;
   $('#jumpList').innerHTML = NAMAZ.map((dua, index) => {
     const title = (lang === 'urdu' ? NAMAZ_URDU[index].title : dua.title).replace(/^[۰-۹٠-٩0-9]+[۔.]\s*/, '');
-    return `<button class="jump-chip ${done.has(index) ? 'is-complete' : ''}" type="button" data-jump="${index}" aria-label="${esc(lang === 'urdu' ? NAMAZ_URDU[index].title : dua.title)}${done.has(index) ? (lang === 'urdu' ? '، ' + t('marked') : ', completed') : ''}" ${stepMode && stepIndex === index ? 'aria-current="step"' : ''}>${lang === 'urdu' ? urduDigits(index + 1) : index + 1}${lang === 'urdu' ? '۔' : '.'} <span class="jump-title">${esc(title)}</span>${done.has(index) ? ' <span aria-hidden="true">✓</span>' : ''}</button>`;
+    return `<button class="jump-chip ${done.has(index) ? 'is-complete' : ''}" type="button" data-jump="${index}" title="${esc(title)}" aria-label="${esc(lang === 'urdu' ? NAMAZ_URDU[index].title : dua.title)}${done.has(index) ? (lang === 'urdu' ? '، ' + t('marked') : ', completed') : ''}" ${stepMode && stepIndex === index ? 'aria-current="step"' : ''}>${lang === 'urdu' ? urduDigits(index + 1) : index + 1}${lang === 'urdu' ? '۔' : '.'} <span class="jump-title">${esc(title)}</span>${done.has(index) ? ' <span aria-hidden="true">✓</span>' : ''}</button>`;
   }).join('');
 }
 function cardHTML(dua, index) {
@@ -185,6 +185,8 @@ function renderNamaz() {
   updateAudioControls();
 }
 function applyLanguage() {
+  $('#heroArabic').textContent = NAMAZ[0].arabic;
+  $('#heroTranslation').innerHTML = meaning(lang === 'urdu' ? NAMAZ_URDU[0].full : NAMAZ[0].fullU);
   syncFont();
   $('#jumpList').setAttribute('aria-label', lang === 'urdu' ? 'نماز کے حصے' : 'Namaz sections');
   $('#backToTop').setAttribute('aria-label', lang === 'urdu' ? 'صفحے کے شروع میں جائیں' : 'Back to top');

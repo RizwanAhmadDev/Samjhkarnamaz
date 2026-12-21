@@ -1,8 +1,8 @@
 // Versioned, same-origin app shell cache. User progress stays in localStorage.
-const CACHE_NAME = 'skn-namaz-v4';
+const CACHE_NAME = 'skn-namaz-v5';
 const APP_ASSETS = [
-  './', './index.html', './css/styles.css?v=namaz3', './js/data.js', './js/urdu.js',
-  './js/app.js?v=namaz3', './manifest.json', './icon.svg'
+  './', './index.html', './css/styles.css?v=namaz4', './js/data.js', './js/urdu.js',
+  './js/app.js?v=namaz4', './manifest.json', './icon.svg'
 ];
 
 self.addEventListener('install', event => {
