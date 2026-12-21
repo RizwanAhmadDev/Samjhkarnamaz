@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "targets": [
+    "index.html",
+    "css/styles.css",
+    "js/app.js",
+    "js/data.js",
+    "js/urdu.js",
+    "sw.js",
+    "manifest.json"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "index.html",
+      "file": "index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com",
+      "line": 12,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.gstatic.com",
+      "line": 13,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap",
+      "line": 14,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "css/styles.css?v=7.2",
+      "line": 16,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "icon.svg",
+      "line": 17,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "manifest.json",
+      "line": 18,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "icon.svg",
+      "line": 19,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#main",
+      "line": 22,
+      "file": "index.html"
+    },
+    {
+      "kind": "link",
+      "value": "#top",
+      "line": 25,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "langUrdu",
+      "line": 31,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "langRoman",
+      "line": 32,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "fontBtn",
+      "line": 34,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "themeBtn",
+      "line": 35,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "top",
+      "line": 39,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "bgCanvas",
+      "line": 40,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "tagline",
+      "line": 45,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "main",
+      "line": 50,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "dailyArabic",
+      "line": 54,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "dailyMeaning",
+      "line": 55,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "dailyFreq",
+      "line": 56,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "continueBtn",
+      "line": 58,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "shareBtn",
+      "line": 59,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "streakChip",
+      "line": 61,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "tab-namaz",
+      "line": 70,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "namazProgress",
+      "line": 74,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "namazPct",
+      "line": 74,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "namazWrap",
+      "line": 75,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "namazBar",
+      "line": 75,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "celebrate",
+      "line": 76,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "jumpChips",
+      "line": 78,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "stepBtn",
+      "line": 80,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "hideBtn",
+      "line": 81,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "audioNote",
+      "line": 83,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "namazList",
+      "line": 84,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "backTop",
+      "line": 94,
+      "file": "index.html"
+    },
+    {
+      "kind": "id",
+      "value": "toast",
+      "line": 95,
+      "file": "index.html"
+    },
+    {
+      "kind": "file",
+      "value": "css/styles.css",
+      "file": "css/styles.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "js/app.js",
+      "file": "js/app.js",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "sw.js?v=7.2",
+      "line": 306,
+      "file": "js/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "prevStep",
+      "line": 219,
+      "file": "js/app.js"
+    },
+    {
+      "kind": "id",
+      "value": "nextStep",
+      "line": 220,
+      "file": "js/app.js"
+    },
+    {
+      "kind": "file",
+      "value": "js/data.js",
+      "file": "js/data.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "js/urdu.js",
+      "file": "js/urdu.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "sw.js",
+      "file": "sw.js",
+      "line": 1
+    }
+  ]
+}

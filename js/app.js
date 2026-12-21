@@ -1,6 +1,13 @@
-// Samajh Kar Namaz — app logic (vanilla JS, no build step)
+// Samajh Kar Namaz, app logic (vanilla JS, no build step)
 // Language modes: "urdu" = English + Urdu script, "roman" = English + Roman Urdu
 const $=s=>document.querySelector(s);
+const ICON={
+ speaker:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>',
+ copy:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',
+ moon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>',
+ sun:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg>'
+};
 const store={
   get(k,d){try{const v=localStorage.getItem('skn_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('skn_'+k,JSON.stringify(v))}catch(e){}}
@@ -11,16 +18,16 @@ const urNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const num=n=>lang==='urdu'?urNum(n):String(n);
 
 const T={
-  tagline:{urdu:"نماز کی دعاؤں کا لفظ بہ لفظ ترجمہ — تکبیر سے سلام تک۔ تاکہ نماز صرف پڑھی نہ جائے، سمجھی بھی جائے۔ · Word-by-word meaning of the prayer, with English.",
-           roman:"Namaz ki duaaon ka lafz-ba-lafz tarjama — Takbeer se Salam tak. Taake namaz sirf parhi na jaye, samjhi bhi jaye."},
-  dailyLabel:{urdu:"آج کی دعا — روز کی ریل",roman:"AAJ KI DUA — ROZ KI REEL"},
+  tagline:{urdu:"نماز کی دعاؤں کا لفظ بہ لفظ ترجمہ, تکبیر سے سلام تک۔ تاکہ نماز صرف پڑھی نہ جائے، سمجھی بھی جائے۔ · Word-by-word meaning of the prayer, with English.",
+           roman:"Namaz ki duaaon ka lafz-ba-lafz tarjama, Takbeer se Salam tak. Taake namaz sirf parhi na jaye, samjhi bhi jaye."},
+  dailyLabel:{urdu:"آج کی دعا",roman:"Aaj ki dua"},
   continueBtn:{urdu:"سیکھنا جاری رکھیں",roman:"Seekhna jaari rakhein"},
   shareBtn:{urdu:"آج کی دعا شیئر کریں",roman:"Aaj ki dua share karein"},
-  namazH:{urdu:"نماز لفظ بہ لفظ · Prayer, word by word",roman:"Namaz Lafz-ba-Lafz"},
+  namazH:{urdu:"نماز لفظ بہ لفظ",roman:"Namaz Lafz-ba-Lafz"},
   namazSub:{urdu:"ہر دعا: پہلے پوری عربی، پھر ہر لفظ کا معنی، پھر پورا ترجمہ۔ ہر دعا کے ساتھ اس کا حوالہ دیا ہے۔ کسی لفظ پر ٹیپ کریں تو وہ نمایاں ہو جائے گا۔",
             roman:"Har dua: pehle poori Arabic, phir har lafz ka maani, phir poora tarjama. Har dua ke saath us ka source (reference) diya hai. Kisi lafz par tap karein to woh numayan ho jayega."},
   how1T:{urdu:"۱۔ نماز سمجھیں",roman:"1. Namaz samjhein"},
-  how1:{urdu:"ہر دعا لفظ بہ لفظ پڑھیں — عربی، معنی اور پورا ترجمہ ساتھ ساتھ۔",roman:"Har dua lafz-ba-lafz parhein — Arabic, maani aur poora tarjama saath saath."},
+  how1:{urdu:"ہر دعا لفظ بہ لفظ پڑھیں, عربی، معنی اور پورا ترجمہ ساتھ ساتھ۔",roman:"Har dua lafz-ba-lafz parhein, Arabic, maani aur poora tarjama saath saath."},
   how2T:{urdu:"۲۔ قدم بہ قدم چلیں",roman:"2. Qadam-ba-qadam chalein"},
   how2:{urdu:"تکبیر سے سلام تک ۱۳ حصے، ایک ایک کر کے۔ جو مکمل ہو جائے نشان لگا دیں۔",roman:"Takbeer se Salam tak 13 hisse, ek ek karke. Jo mukammal ho jaye nishan laga dein."},
   how3T:{urdu:"۳۔ خود کو آزمائیں",roman:"3. Khud ko aazmayein"},
@@ -29,21 +36,21 @@ const T={
   hide:{urdu:"معنی چھپائیں (خود ٹیسٹ)",roman:"Maani chhupayein (khud test)"},
   fullT:{urdu:"پورا ترجمہ:",roman:"Poora tarjama:"},
   source:{urdu:"حوالہ",roman:"Source"},
-  prev:{urdu:"→ پچھلا",roman:"← Pichla"},
-  next:{urdu:"اگلا ←",roman:"Agla →"},
+  prev:{urdu:"پچھلا حصہ",roman:"Pichla hissa"},
+  next:{urdu:"اگلا حصہ",roman:"Agla hissa"},
   stepOf:{urdu:(a,b)=>`حصہ ${urNum(a)} / ${urNum(b)}`,roman:(a,b)=>`Hissa ${a} / ${b}`},
-  streak:{urdu:n=>`🔥 ${urNum(n)} دن کا سلسلہ — ماشاء اللہ، جاری رکھیں!`,roman:n=>`🔥 ${n} din ka silsila — MashaAllah, jaari rakhein!`},
-  streakStart:{urdu:"🌱 آج پہلا دن ہے — روز ۱۰ منٹ، بس۔",roman:"🌱 Aaj pehla din hai — roz 10 minute, bas."},
+  streak:{urdu:n=>`${urNum(n)} دن کا سلسلہ, ماشاء اللہ، جاری رکھیں!`,roman:n=>`${n} din ka silsila, MashaAllah, jaari rakhein!`},
+  streakStart:{urdu:"آج پہلا دن ہے, روز ۱۰ منٹ، بس۔",roman:"Aaj pehla din hai, roz 10 minute, bas."},
   namazDoneOf:{urdu:n=>`نماز کے حصے مکمل: ${urNum(n)} / ${urNum(13)}`,roman:n=>`Namaz ke hisse mukammal: ${n} / 13`},
   markDone:{urdu:"مکمل نشان لگائیں",roman:"Mukammal mark karein"},
   done:{urdu:"✓ مکمل",roman:"✓ Mukammal"},
-  copied:{urdu:"کاپی ہو گیا — جہاں چاہیں شیئر کریں۔",roman:"Copy ho gaya — jahan chahein share karein."},
+  copied:{urdu:"کاپی ہو گیا, جہاں چاہیں شیئر کریں۔",roman:"Copy ho gaya, jahan chahein share karein."},
   listenDua:{urdu:"پوری دعا سنیں",roman:"Poori dua sunein"},
   copyDua:{urdu:"کاپی کریں",roman:"Copy karein"},
   noVoice:{urdu:"اس ڈیوائس پر عربی آواز دستیاب نہیں، اس لیے سننے والے بٹن بند ہیں۔ عربی متن پڑھیں یا ڈیوائس کی عربی آواز کی سیٹنگ دیکھیں۔",
            roman:"Is device par Arabic voice dastiyab nahi, is liye sunne wale button band hain. Arabic matn parhein ya device ki Arabic voice settings dekhein."},
-  celebrate:{urdu:"🎉 ماشاء اللہ! نماز کے تمام ۱۳ حصے مکمل — اب معنی چھپا کر خود کو آزمائیں، اور روز دہراتے رہیں۔",
-             roman:"🎉 MashaAllah! Namaz ke tamaam 13 hisse mukammal — ab maani chhupa kar khud ko aazmayein, aur roz dohrate rahein."},
+  celebrate:{urdu:"ماشاء اللہ! نماز کے تمام ۱۳ حصے مکمل, اب معنی چھپا کر خود کو آزمائیں، اور روز دہراتے رہیں۔",
+             roman:"MashaAllah! Namaz ke tamaam 13 hisse mukammal, ab maani chhupa kar khud ko aazmayein, aur roz dohrate rahein."},
   chipsLabel:{urdu:"نماز کے حصے",roman:"Namaz sections"},
   fontLabel:{urdu:"حرف کا سائز بدلیں",roman:"Text size badlein / Change text size"},
   themeLabel:{urdu:"ڈارک موڈ بدلیں",roman:"Dark mode badlein / Toggle dark mode"}
@@ -89,7 +96,7 @@ function speakArabic(text,btn){
 if(store.get('dark',false))document.body.classList.add('dark');
 function syncThemeBtn(){
   const dark=document.body.classList.contains('dark');
-  $('#themeBtn').textContent=dark?'☀️ Light':'🌙 Dark';
+  $('#themeBtn').innerHTML=(dark?ICON.sun:ICON.moon)+`<span>${dark?'Light':'Dark'}</span>`;
   $('#themeBtn').setAttribute('aria-pressed',dark);
   $('#themeBtn').setAttribute('aria-label',t('themeLabel'));
 }
@@ -174,18 +181,18 @@ function duaHTML(d,i){
     <span class="duaNum" aria-hidden="true">${namazDone.has(i)?'✓':num(i+1)}</span>
     <h3>${title}</h3>
     <span class="ref">${t('source')}: ${esc(d.ref)}</span>
-    <span class="chev" aria-hidden="true">⌄</span>
+    <span class="chev" aria-hidden="true">${ICON.chev}</span>
   </button>
   <div class="duaBody" id="duaBody-${i}">
   <div class="duaActions">
-    <button class="actBtn" data-speak-dua="${i}" type="button" aria-label="${esc(t('listenDua'))}: ${esc(d.title)}">🔊 ${meaningHTML(t('listenDua'))}</button>
-    <button class="actBtn" data-copy-dua="${i}" type="button" aria-label="${esc(t('copyDua'))}: ${esc(d.title)}">⧉ ${meaningHTML(t('copyDua'))}</button>
+    <button class="actBtn" data-speak-dua="${i}" type="button" aria-label="${esc(t('listenDua'))}: ${esc(d.title)}">${ICON.speaker}${meaningHTML(t('listenDua'))}</button>
+    <button class="actBtn" data-copy-dua="${i}" type="button" aria-label="${esc(t('copyDua'))}: ${esc(d.title)}">${ICON.copy}${meaningHTML(t('copyDua'))}</button>
     <button class="doneBtn ${namazDone.has(i)?'done':''}" data-done="${i}" type="button" aria-pressed="${namazDone.has(i)}">${meaningHTML(namazDone.has(i)?t('done'):t('markDone'))}</button>
   </div>
   <div class="arabic" lang="ar" dir="rtl">${arabicHTML(d)}</div>
   <div class="translit" dir="ltr">${esc(d.translit)}</div>
   <div class="words">${d.words.map((w,j)=>`<div class="word" tabindex="0" role="button" aria-label="${esc(w[1])}">
-    <button class="speakBtn" data-speak-word="${i}:${j}" type="button" aria-label="${lang==='urdu'?'سنیں':'Sunein'}: ${esc(w[1])}">🔊</button>
+    <button class="speakBtn" data-speak-word="${i}:${j}" type="button" aria-label="${lang==='urdu'?'سنیں':'Sunein'}: ${esc(w[1])}">${ICON.speaker}</button>
     <div class="a" lang="ar" dir="rtl">${esc(w[0])}</div><div class="r" dir="ltr">${esc(w[1])}</div>
     <div class="u ${lang==='urdu'?'urdu':''}" ${lang==='urdu'?'lang="ur" dir="rtl"':''}>${esc(lang==='urdu'?u.words[j]:w[2])}</div>
     <div class="e" lang="en" dir="ltr">${esc(w[3])}</div></div>`).join('')}</div>
@@ -213,7 +220,7 @@ function renderChips(){
 function renderNamaz(){
   if(stepMode){
     $('#namazList').innerHTML=
-      `<div class="progressWrap"><div class="progressBar" style="width:${(stepIdx+1)/NAMAZ.length*100}%"></div></div>
+      `<div class="progressWrap"><div class="progressBar" style="transform:scaleX(${(stepIdx+1)/NAMAZ.length})"></div></div>
        <p class="stepDots">${meaningHTML(t('stepOf')(stepIdx+1,NAMAZ.length))}</p>`+duaHTML(NAMAZ[stepIdx],stepIdx)+
       `<div class="stepNav">
          <button class="btn" id="prevStep" type="button" ${stepIdx===0?'disabled':''}>${meaningHTML(t('prev'))}</button>
@@ -227,7 +234,7 @@ function renderNamaz(){
   }
   const done=namazDone.size;
   $('#namazProgress').innerHTML=meaningHTML(t('namazDoneOf')(done));
-  $('#namazBar').style.width=(done/NAMAZ.length*100)+'%';
+  $('#namazBar').style.transform=`scaleX(${done/NAMAZ.length})`;
   $('#namazPct').textContent=num(Math.round(done/NAMAZ.length*100))+(lang==='urdu'?'٪':'%');
   $('#namazWrap').setAttribute('aria-valuenow',done);
   const cel=$('#celebrate');
@@ -303,24 +310,22 @@ $('#langRoman').onclick=()=>{lang='roman';store.set('lang',lang);applyLang();};
 /* ---------- Init ---------- */
 applyLang();detectVoice();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('sw.js?v=7.2').catch(()=>{});
+  navigator.serviceWorker.register('sw.js?v=8-redesign').catch(()=>{});
 }
 
-/* ---------- Animated header (sunehri zarre) ---------- */
+/* ---------- Header: static gold stars, drawn once ---------- */
 (function(){
   const c=$('#bgCanvas');if(!c)return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const ctx=c.getContext('2d');let W,H,pts=[];
-  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
-    pts=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,s:Math.random()*.35+.08,o:Math.random()*.6+.25}));}
-  resize();addEventListener('resize',resize);
-  (function tick(){
+  const ctx=c.getContext('2d');
+  function draw(){
+    const W=c.width=c.offsetWidth,H=c.height=c.offsetHeight;
     ctx.clearRect(0,0,W,H);
-    for(const p of pts){
-      p.y-=p.s;if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
-      ctx.fillStyle=`rgba(253,230,138,${p.o})`;ctx.fill();
+    let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+    const n=Math.min(80,Math.floor(W/16));
+    for(let i=0;i<n;i++){
+      ctx.beginPath();ctx.arc(rnd()*W,rnd()*H,rnd()*1.7+.5,0,7);
+      ctx.fillStyle=`rgba(253,230,138,${.18+rnd()*.5})`;ctx.fill();
     }
-    requestAnimationFrame(tick);
-  })();
+  }
+  draw();addEventListener('resize',draw);
 })();
