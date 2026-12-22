@@ -318,6 +318,6 @@ $('#langRoman').onclick=()=>{lang='roman';store.set('lang',lang);applyLang();};
 /* ---------- Init ---------- */
 applyLang();detectVoice();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('sw.js?v=10-redesign').catch(()=>{});
+  navigator.serviceWorker.register('sw.js?v=11-redesign').catch(()=>{});
 }
 
