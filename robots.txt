@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samajhkarnamaaz.com/sitemap.xml

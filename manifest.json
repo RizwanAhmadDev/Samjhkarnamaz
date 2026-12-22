@@ -1,11 +1,19 @@
 {
-  "name": "Samajh Kar Namaz — سمجھ کر نماز",
+  "name": "Samajh Kar Namaz سمجھ کر نماز",
   "short_name": "Samajh Kar Namaz",
-  "description": "Namaz lafz-ba-lafz aur Quran ke 100 aam alfaz — Urdu, Roman Urdu aur English mein.",
+  "description": "Namaz ka tarjuma lafz-ba-lafz: Takbeer se Salam tak har dua ka word by word translation Urdu, Roman Urdu aur English mein.",
   "lang": "ur",
-  "start_url": ".",
+  "dir": "rtl",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#fdf8ec",
-  "theme_color": "#14532d",
-  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+  "background_color": "#e9ede0",
+  "theme_color": "#0b3d24",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
 }

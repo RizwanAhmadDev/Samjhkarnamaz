@@ -1,6 +1,6 @@
-// Samajh Kar Namaz — offline cache (PWA) v11-redesign: network-first taake purani CSS/HTML mix na ho
-const CACHE='skn-v11-redesign';
-const ASSETS=['.','index.html','css/styles.css?v=11-redesign','js/data.js?v=11-redesign','js/urdu.js?v=11-redesign','js/app.js?v=11-redesign','manifest.json','icon.svg'];
+// Samajh Kar Namaz — offline cache (PWA) v12-redesign: network-first taake purani CSS/HTML mix na ho
+const CACHE='skn-v12-redesign';
+const ASSETS=['.','index.html','css/styles.css?v=11-redesign','js/data.js?v=11-redesign','js/urdu.js?v=11-redesign','js/app.js?v=11-redesign','manifest.json','icon.svg','icon-192.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
